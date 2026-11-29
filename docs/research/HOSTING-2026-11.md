@@ -140,7 +140,7 @@ Why not the free options as the platform: Oracle changed its terms without notic
 
 ### Things I could not verify
 
-- Whether OVHcloud sells VPS-3 in Mumbai today, and whether its Mumbai quota is 1 TB and then 10 Mbps (the page conflicts with itself).
+- ~~Whether OVHcloud sells VPS-3 in Mumbai today, and whether its Mumbai quota is 1 TB and then 10 Mbps (the page conflicts with itself).~~ **Checked 29 Nov 2026 (orchestrator):** the VPS India page (https://www.ovhcloud.com/en-in/vps/vps-india/) lists VPS-3 at 6 vCores / 12 GB / 100 GB NVMe from ₹1,160 ex-GST a month. Its footnote says VPS in the Asia-Pacific region (Mumbai, Singapore, Sydney) gets a monthly quota of 1 TB for VPS-2 and VPS-3, then 10 Mbps. The page's "no datacentres in this country" line is generic template text. The order screen remains the final check.
 - Payment methods OVH India accepts, and the actual GST line at checkout.
 - Whether the Oracle PAYG 4/24 claim holds, and current A1 capacity in Hyderabad and Mumbai.
 - Whether DigitalOcean's student credit still redeems.

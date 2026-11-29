@@ -10,7 +10,8 @@ Update this file at every `/checkpoint`. Keep it short: it is read at the start 
 - 24 Nov 2026: project folder created with the full plan (docs, decision records, agent team, project skills). The Python job scanner is copied to `reference/job-hunt-engine/`.
 - 28 Nov 2026 (0.1): git initialised on `main`; private repo https://github.com/Sayandip-Jana-1018/FirstFifty created and pushed. `.gitattributes` added (line endings, binaries, Git LFS for `assets-src/` sources and phase evidence).
 - 28 Nov 2026 (0.2): hero demo spec and asset contract: `prototypes/hero-demo/ASSET-CONTRACT.md` (who owns which files, palette, storyboard and copy, GLB/frame/poster contract, budgets). Copy fix: s1 now says "Not all of them are real"; the storyboard's "Half of them aren't real" was a claim we can't prove.
-- 28 Nov 2026 (0.4): hosting research: `docs/research/HOSTING-2026-11.md`. Recommends OVH VPS-3 in Mumbai (6 vCPU / 12 GB, about ₹1,370 a month with GST), fallback Vultr 4 vCPU / 8 GB in Mumbai (about ₹3,700). **Unverified:** whether OVH sells VPS-3 in Mumbai (its own pages disagree). Check before recommending.
+- 28 Nov 2026 (0.4): hosting research: `docs/research/HOSTING-2026-11.md`. Recommends OVH VPS-3 in Mumbai (6 vCPU / 12 GB, about ₹1,370 a month with GST), fallback Vultr 4 vCPU / 8 GB in Mumbai (about ₹3,700). Verified 29 Nov: OVH sells VPS-3 in Mumbai.
+- 29 Nov 2026 (0.4): **hosting decided, free first** (Sayandip): ₹0 on hosting until the public launch. Oracle Always Free at Phase 1 start, Azure for Students as the bridge, and the paid OVH VPS only at launch or if free fails. ADR-0006 accepted.
 
 ## In progress (stopped mid-way on 28 Nov; restart from these notes)
 | Task | On disk | Restart with |
@@ -25,7 +26,7 @@ Lesson: four agents at once used the plan's limit fast. Next session run at most
 ## Next, in order
 1. Hero demo (0.2): assets and web app, a final measurement pass, then show Sayandip in the browser beside references 4, 8 and 9 for his "wow" verdict.
 2. Naming workshop (0.3) and logo mocks: shortlist of 3, Sayandip decides, ADR, he buys the domain.
-3. Hosting (0.4): verify OVH Mumbai, then one recommendation to Sayandip; ADR-0006 accepted or superseded.
+3. Hosting (0.4): done, free first (ADR-0006). At Phase 1 start, ask Sayandip to sign up for Oracle Always Free (Azure for Students as backup).
 4. Monorepo scaffold, CI, local dev stack (0.5-0.7, after the name).
 5. SplitIT archaeology, then tokens v1 (0.8).
 6. Backend skeleton: Spring Boot 4.2 on Java 25, green in CI (0.9).
@@ -52,7 +53,6 @@ None.
 | Decision | Needed by | Owner |
 |---|---|---|
 | Brand name (and logo) | end of Phase 0 | Sayandip (Claude shortlists) |
-| Hosting provider | start of Phase 1 | Sayandip (Claude recommends; draft: OVH VPS-3 Mumbai, pending a check) |
 | Email provider | Phase 1 | Claude |
 | Android in-app billing approach | Phase 3 | Sayandip (Claude recommends) |
 
