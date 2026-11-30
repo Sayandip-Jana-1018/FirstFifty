@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-11-29T19:25:22.494Z",
+  "blenderAtStart": {
+    "blenderProcesses": 2,
+    "backgroundRenderLikely": true
+  },
+  "chrome": "158.0.8127.38",
+  "assetBytes": [
+    {
+      "tier": "high",
+      "viewport": "desktop",
+      "totalBytes": 613362,
+      "heroAssetBytes": 128842,
+      "jsBytes": 413527,
+      "fontBytes": 62848,
+      "benchmarkBytes": 0,
+      "heroFiles": [
+        "manifest.json",
+        "card.glb",
+        "shards.glb",
+        "envelope.glb"
+      ],
+      "placeholders": []
+    },
+    {
+      "tier": "high",
+      "viewport": "mobile",
+      "totalBytes": 613362,
+      "heroAssetBytes": 128842,
+      "jsBytes": 413527,
+      "fontBytes": 62848,
+      "benchmarkBytes": 0,
+      "heroFiles": [
+        "manifest.json",
+        "card.glb",
+        "shards.glb",
+        "envelope.glb"
+      ],
+      "placeholders": []
+    },
+    {
+      "tier": "mid",
+      "viewport": "desktop",
+      "totalBytes": 210485,
+      "heroAssetBytes": 1230,
+      "jsBytes": 138262,
+      "fontBytes": 62848,
+      "benchmarkBytes": 0,
+      "heroFiles": [
+        "manifest.json"
+      ],
+      "placeholders": [
+        "frames",
+        "envelope still",
+        "card still"
+      ]
+    },
+    {
+      "tier": "mid",
+      "viewport": "mobile",
+      "totalBytes": 210485,
+      "heroAssetBytes": 1230,
+      "jsBytes": 138262,
+      "fontBytes": 62848,
+      "benchmarkBytes": 0,
+      "heroFiles": [
+        "manifest.json"
+      ],
+      "placeholders": [
+        "frames",
+        "envelope still",
+        "card still"
+      ]
+    },
+    {
+      "tier": "low",
+      "viewport": "desktop",
+      "totalBytes": 150066,
+      "heroAssetBytes": 1230,
+      "jsBytes": 77843,
+      "fontBytes": 62848,
+      "benchmarkBytes": 0,
+      "heroFiles": [
+        "manifest.json"
+      ],
+      "placeholders": [
+        "poster-1",
+        "poster-2",
+        "poster-3",
+        "envelope still"
+      ]
+    },
+    {
+      "tier": "low",
+      "viewport": "mobile",
+      "totalBytes": 150066,
+      "heroAssetBytes": 1230,
+      "jsBytes": 77843,
+      "fontBytes": 62848,
+      "benchmarkBytes": 0,
+      "heroFiles": [
+        "manifest.json"
+      ],
+      "placeholders": [
+        "poster-1",
+        "poster-2",
+        "poster-3",
+        "envelope still"
+      ]
+    }
+  ],
+  "axe": [
+    {
+      "label": "desktop-auto",
+      "violations": [],
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "mobile-low",
+      "violations": [],
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "desktop-high-end",
+      "violations": [],
+      "seriousOrCritical": 0
+    }
+  ],
+  "blenderAtEnd": {
+    "blenderProcesses": 2,
+    "backgroundRenderLikely": true
+  }
+}

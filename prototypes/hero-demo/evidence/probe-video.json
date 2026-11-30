@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-11-29T19:24:55.984Z",
+  "blenderAtStart": {
+    "blenderProcesses": 2,
+    "backgroundRenderLikely": true
+  },
+  "chrome": "158.0.8127.38",
+  "video": {
+    "file": "evidence/hero-scroll-high-1280x720.webm",
+    "method": "getDisplayMedia tab capture + MediaRecorder (VP9, 1.5 Mbps target) in system Chrome",
+    "bytes": 6138234,
+    "under10MB": true,
+    "avgFpsWhileRecording": 152.4,
+    "tierAtEnd": "high"
+  },
+  "blenderAtEnd": {
+    "blenderProcesses": 2,
+    "backgroundRenderLikely": true
+  }
+}

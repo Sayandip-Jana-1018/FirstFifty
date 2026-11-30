@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero demo review (dev only)</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { color-scheme: dark; --ink: #05060a; --panel: #0d1120; --line: rgba(255,255,255,.12); --text: #f2f5fa; --muted: #aab2c5; --signal: #3be8c4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--text); font: 14px/1.45 Inter, system-ui, sans-serif; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(5,6,10,.92); z-index: 2; }
+    h1 { font-size: 15px; margin: 0; font-weight: 600; }
+    .tiers { display: flex; gap: 6px; }
+    .tiers button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; cursor: pointer; }
+    .tiers button[aria-pressed="true"] { background: var(--signal); color: var(--ink); border-color: transparent; font-weight: 600; }
+    .tiers button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; padding: 20px; }
+    .frames { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    .desk { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    .desk iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; }
+    .phone { width: 260px; height: 563px; border-radius: 34px; padding: 10px; background: #111; border: 1px solid var(--line); }
+    .phone .screen { position: relative; width: 240px; height: 543px; border-radius: 26px; overflow: hidden; background: #000; }
+    .phone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform: scale(0.6154); transform-origin: 0 0; }
+    aside { border-left: 1px solid var(--line); padding-left: 20px; }
+    aside h2 { font-size: 13px; font-weight: 600; margin: 0 0 4px; color: #ffcf5c; }
+    aside p.note { color: var(--muted); font-size: 12px; margin: 0 0 14px; }
+    aside img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+    aside figure { margin-bottom: 18px; }
+    @media (max-width: 1100px) { main { grid-template-columns: 1fr; } aside { border-left: 0; padding-left: 0; } .frames { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Signal from noise · review (dev only, excluded from dist)</h1>
+    <div class="tiers" role="group" aria-label="Tier">
+      <button type="button" data-tier="auto" aria-pressed="true">auto</button>
+      <button type="button" data-tier="high" aria-pressed="false">high</button>
+      <button type="button" data-tier="mid" aria-pressed="false">mid</button>
+      <button type="button" data-tier="low" aria-pressed="false">low</button>
+    </div>
+  </header>
+  <main>
+    <div class="frames">
+      <figure>
+        <div class="desk" id="desk"><iframe id="f-desk" title="Desktop 1280 x 720" src="/"></iframe></div>
+        <figcaption>Desktop 1280 x 720 (scaled to fit). Scroll inside the frame.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><iframe id="f-phone" title="Phone 390 x 844" src="/"></iframe></div></div>
+        <figcaption>Phone 390 x 844</figcaption>
+      </figure>
+    </div>
+    <aside aria-labelledby="refs-h">
+      <h2 id="refs-h">Inspiration only (third-party designs), never deployed</h2>
+      <p class="note">Loaded from docs/design/references/inspiration through Vite's /@fs/ in dev. Never copied into the project or dist.</p>
+      <figure><img id="r4" alt="Reference 4: parrot site and an earbud product in a particle ring" loading="lazy"><figcaption>4.png: one hero object in dramatic light, ringed by a particle burst, with huge type behind it. Maps to s3 (the fused glass card) and s6 (the light-particle burst).</figcaption></figure>
+      <figure><img id="r8" alt="Reference 8: fruit bursting into fragments around a headline" loading="lazy"><figcaption>8.png: a single subject exploding into flying fragments beside a bold headline. Maps to s2 (fake cards cracking into glass shards).</figcaption></figure>
+      <figure><img id="r9" alt="Reference 9: a shipping container and a bottle layered between huge words" loading="lazy"><figcaption>9.png: huge display type layered in front of and behind one object. Maps to the display words behind the card in every beat (s1-s6).</figcaption></figure>
+    </aside>
+  </main>
+  <script type="module">
+    /* global __REPO_ROOT__ */
+    const refs = `/@fs/${__REPO_ROOT__}/docs/design/references/inspiration/`;
+    for (const n of ['4', '8', '9']) document.getElementById('r' + n).src = refs + n + '.png';
+    const desk = document.getElementById('desk');
+    const fDesk = document.getElementById('f-desk');
+    const fPhone = document.getElementById('f-phone');
+    const fit = () => { fDesk.style.transform = `scale(${desk.clientWidth / 1280})`; };
+    new ResizeObserver(fit).observe(desk);
+    fit();
+    document.querySelectorAll('.tiers button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.tiers button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const q = b.dataset.tier === 'auto' ? '/' : `/?tier=${b.dataset.tier}`;
+      fDesk.src = q;
+      fPhone.src = q;
+    }));
+  </script>
+</body>
+</html>

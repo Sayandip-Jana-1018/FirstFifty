@@ -32,3 +32,6 @@ assets-src/**/*.mov filter=lfs diff=lfs merge=lfs -text
 docs/phase-reports/evidence/**/*.webm filter=lfs diff=lfs merge=lfs -text
 docs/phase-reports/evidence/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 docs/phase-reports/evidence/**/*.gz filter=lfs diff=lfs merge=lfs -text
+prototypes/**/evidence/*.webm filter=lfs diff=lfs merge=lfs -text
+prototypes/**/evidence/*.gz filter=lfs diff=lfs merge=lfs -text
+prototypes/hero-demo/public/hero/frames/** filter=lfs diff=lfs merge=lfs -text

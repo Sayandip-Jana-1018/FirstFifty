@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hero-demo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "prototypes/hero-demo", "dev"],
+      "port": 5173
+    }
+  ]
+}
