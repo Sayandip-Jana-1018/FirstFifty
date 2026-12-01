@@ -18,3 +18,15 @@ All of these were made from scratch for FirstFifty in Blender 5.3 by our own Pyt
 | Procedural textures (card face atlas, crack mask, letter face) | packed in `assets-src/hero/hero.blend` | `face_atlas.py`, `build_shards.py`, `build_stills.py` (numpy) | FirstFifty, all rights reserved |
 
 Source: `assets-src/hero/hero.blend` (Git LFS) and the scripts beside it; renders are reproducible (`assets-src/hero/PROGRESS.md`, "Commands").
+
+## Hero v2: the Applicant (added 1 Dec 2026)
+
+Made from scratch for FirstFifty in Blender 5.3 by our own Python scripts in `assets-src/hero-v2/scripts/` (bpy + bmesh + numpy), rendered with Cycles (OptiX), optimised with gltf-transform 4.5.1 / meshoptimizer 1.2.0 and encoded with sharp 0.35.5 (MIT-licensed tools; their output carries no third-party licence). The character is an original stylised design (pill body, rounded head with a visor face, mitten arms, a phone); it depicts no real person, brand or existing character. Geometry, the expression glyphs, materials and lighting are procedural: no third-party models, textures, HDRIs, fonts, add-ons, AI-generated imagery or brand marks. The phone screen shows abstract bars, no UI of any real product.
+
+| Asset | Files | Made with | Licence |
+|---|---|---|---|
+| The Applicant, LOD0 / LOD1 (crowd meshes) | `assets-src/hero-v2/export/applicant.glb`, `applicant-lod1.glb` | `applicant_mesh.py`, `build_applicant.py`, `optimize_glb.mjs` | FirstFifty, all rights reserved |
+| Expression atlas (8 faces) | `assets-src/hero-v2/export/expressions.png/.webp/.avif` | `expressions.py` (numpy signed-distance drawing), `encode.mjs` | FirstFifty, all rights reserved |
+| Look-dev renders (close-up, star-eyes, crowd) | `docs/design/hero-v2/lookdev/*.webp` (full PNGs in `assets-src/hero-v2/renders/lookdev/`, gitignored) | `build_lookdev.py`, `render_lookdev.py`, `encode.mjs` | FirstFifty, all rights reserved |
+
+Source: `assets-src/hero-v2/applicants.blend` (Git LFS) and the scripts beside it; everything is reproducible (`assets-src/hero-v2/PROGRESS.md`, "Commands").

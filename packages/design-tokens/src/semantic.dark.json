@@ -1,0 +1,552 @@
+{
+  "$description": "Tier 2, dark mode (the default). Values marked with the dev.firstfifty 'tint' extension take their hue (and chroma scale) from the current accent; 'lightness: accent' takes the accent's fill lightness. Derived from SplitIT src/styles/themes/dark.css, with denser-content contrast.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "base": {
+        "$value": "{color.ink.950}"
+      },
+      "raised": {
+        "$value": "{color.ink.900}"
+      },
+      "sunken": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.1, 0.014, 268]
+        }
+      }
+    },
+    "fg": {
+      "primary": {
+        "$value": "{color.ink.50}"
+      },
+      "secondary": {
+        "$value": "{color.ink.200}"
+      },
+      "tertiary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.84, 0.016, 268]
+        }
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.8, 0.02, 268]
+        }
+      }
+    },
+    "border": {
+      "hairline": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.14
+        }
+      },
+      "subtle": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.09
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.26
+        }
+      }
+    },
+    "accent": {
+      "fill": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0.2, 0]
+        },
+        "$extensions": {
+          "dev.firstfifty": {
+            "tint": "accent",
+            "lightness": "accent"
+          }
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.86, 0.13, 0]
+        },
+        "$extensions": {
+          "dev.firstfifty": {
+            "tint": "accent"
+          }
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0.2, 0],
+          "alpha": 0.24
+        },
+        "$extensions": {
+          "dev.firstfifty": {
+            "tint": "accent",
+            "lightness": "accent"
+          }
+        }
+      },
+      "glow": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0.2, 0],
+          "alpha": 0.55
+        },
+        "$extensions": {
+          "dev.firstfifty": {
+            "tint": "accent",
+            "lightness": "accent"
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.86, 0.12, 0]
+        },
+        "$extensions": {
+          "dev.firstfifty": {
+            "tint": "accent"
+          }
+        }
+      },
+      "offset": {
+        "$value": "{color.ink.950}"
+      }
+    },
+    "status": {
+      "verified": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.82, 0.16, 150]
+        }
+      },
+      "fresh": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.84, 0.13, 200]
+        }
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.85, 0.15, 80]
+        }
+      },
+      "danger": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.845, 0.17, 18]
+        }
+      },
+      "info": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.84, 0.11, 245]
+        }
+      }
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.08, 0.03, 0],
+        "alpha": 0.55
+      },
+      "$extensions": {
+        "dev.firstfifty": {
+          "tint": "accent"
+        }
+      }
+    },
+    "ink-shadow": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.13, 0.04, 0],
+        "alpha": 0.6
+      },
+      "$extensions": {
+        "dev.firstfifty": {
+          "tint": "accent"
+        }
+      }
+    },
+    "glass": {
+      "clear": {
+        "fill": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.07
+          }
+        },
+        "hairline-start": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.42
+          }
+        },
+        "hairline-end": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.08
+          }
+        },
+        "inner-glow": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.2
+          }
+        },
+        "specular": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.5
+          }
+        }
+      },
+      "frost": {
+        "fill": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.22, 0.04, 0],
+            "alpha": 0.68
+          },
+          "$extensions": {
+            "dev.firstfifty": {
+              "tint": "accent"
+            }
+          }
+        },
+        "hairline-start": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.34
+          }
+        },
+        "hairline-end": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.06
+          }
+        },
+        "inner-glow": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.12
+          }
+        },
+        "specular": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.32
+          }
+        }
+      },
+      "tint": {
+        "fill": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0, 0.2, 0],
+            "alpha": 0.88
+          },
+          "$extensions": {
+            "dev.firstfifty": {
+              "tint": "accent",
+              "lightness": "accent"
+            }
+          }
+        },
+        "hairline-start": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.55
+          }
+        },
+        "hairline-end": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.12
+          }
+        },
+        "inner-glow": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.3
+          }
+        },
+        "specular": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.45
+          }
+        }
+      },
+      "prism": {
+        "fill": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0, 0.2, 0],
+            "alpha": 0.8
+          },
+          "$extensions": {
+            "dev.firstfifty": {
+              "tint": "accent",
+              "lightness": "accent"
+            }
+          }
+        },
+        "hairline-start": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.6
+          }
+        },
+        "hairline-end": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.12
+          }
+        },
+        "inner-glow": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.3
+          }
+        },
+        "specular": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.55
+          }
+        },
+        "edge-a": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.86, 0.15, 0],
+            "alpha": 0.9
+          },
+          "$extensions": {
+            "dev.firstfifty": {
+              "tint": "accent",
+              "hueShift": 70
+            }
+          }
+        },
+        "edge-b": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.8, 0.16, 0],
+            "alpha": 0.9
+          },
+          "$extensions": {
+            "dev.firstfifty": {
+              "tint": "accent",
+              "hueShift": -70
+            }
+          }
+        }
+      },
+      "solid": {
+        "fill": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.03, 0]
+          },
+          "$extensions": {
+            "dev.firstfifty": {
+              "tint": "accent"
+            }
+          }
+        },
+        "hairline-start": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.16
+          }
+        },
+        "hairline-end": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.06
+          }
+        },
+        "inner-glow": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0.06
+          }
+        },
+        "specular": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0
+          }
+        }
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.26
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 14,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 40,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "floating": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.26
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.36
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 18,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 44,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.3
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 16,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.42
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 28,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 70,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  }
+}

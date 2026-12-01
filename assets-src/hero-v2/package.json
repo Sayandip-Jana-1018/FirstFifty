@@ -1,0 +1,24 @@
+{
+  "name": "@firstfifty/hero-v2-assets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build tooling for the hero v2 Applicant: glTF optimisation (gltf-transform + meshopt), verification, atlas and look-dev encoding (sharp). Blender scripts live in ./scripts.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "glb:optimize": "node scripts/optimize_glb.mjs",
+    "glb:verify": "node scripts/verify_glb.mjs",
+    "glb:inspect": "gltf-transform inspect export/applicant.glb && gltf-transform inspect export/applicant-lod1.glb",
+    "encode": "node scripts/encode.mjs",
+    "manifest": "node scripts/write_manifest.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "1.2.0",
+    "sharp": "0.35.5"
+  }
+}

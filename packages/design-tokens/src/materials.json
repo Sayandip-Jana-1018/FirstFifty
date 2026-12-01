@@ -1,0 +1,155 @@
+{
+  "$description": "The five glass materials, mode-independent parameters (DESIGN-SYSTEM.md, Glass materials). blur and saturate drive CSS glass (tiers B and C); refraction, dispersion and rim are SplitIT's shader recipe (src/lib/glass/styles.ts:29-35) for tier A. Colours per mode live in semantic.*.json. Calibrate.",
+  "glass": {
+    "clear": {
+      "$description": "Floating controls. SplitIT 'liquid'. Not for body text.",
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      },
+      "saturate": {
+        "$type": "number",
+        "$value": 1.8
+      },
+      "refraction": {
+        "$type": "number",
+        "$value": 1
+      },
+      "dispersion": {
+        "$type": "number",
+        "$value": 1
+      },
+      "rim": {
+        "$type": "number",
+        "$value": 1.25
+      },
+      "grain": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "frost": {
+      "$description": "Cards over busy backgrounds. SplitIT 'frosted'.",
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "saturate": {
+        "$type": "number",
+        "$value": 1.7
+      },
+      "refraction": {
+        "$type": "number",
+        "$value": 0.28
+      },
+      "dispersion": {
+        "$type": "number",
+        "$value": 0.2
+      },
+      "rim": {
+        "$type": "number",
+        "$value": 0.6
+      },
+      "grain": {
+        "$type": "number",
+        "$value": 0.035
+      }
+    },
+    "tint": {
+      "$description": "Primary actions, selected states. SplitIT 'tinted'.",
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "saturate": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "refraction": {
+        "$type": "number",
+        "$value": 0.85
+      },
+      "dispersion": {
+        "$type": "number",
+        "$value": 0.6
+      },
+      "rim": {
+        "$type": "number",
+        "$value": 0.9
+      },
+      "grain": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "prism": {
+      "$description": "Hero moments only; tint in CSS. SplitIT 'crystal'.",
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        }
+      },
+      "saturate": {
+        "$type": "number",
+        "$value": 1.9
+      },
+      "refraction": {
+        "$type": "number",
+        "$value": 1.4
+      },
+      "dispersion": {
+        "$type": "number",
+        "$value": 1.7
+      },
+      "rim": {
+        "$type": "number",
+        "$value": 1.25
+      },
+      "grain": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "solid": {
+      "$description": "Reduced transparency, low tier, dense tables. SplitIT 'pearl'/Static.",
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "saturate": {
+        "$type": "number",
+        "$value": 1
+      },
+      "refraction": {
+        "$type": "number",
+        "$value": 0
+      },
+      "dispersion": {
+        "$type": "number",
+        "$value": 0
+      },
+      "rim": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "grain": {
+        "$type": "number",
+        "$value": 0
+      }
+    }
+  }
+}

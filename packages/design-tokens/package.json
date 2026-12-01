@@ -1,0 +1,22 @@
+{
+  "name": "@firstfifty/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Liquid Glass 2.0 design tokens: DTCG JSON sources built into CSS variables, a Tailwind 4 theme and a TypeScript theme object.",
+  "type": "module",
+  "exports": {
+    ".": "./generated/tokens.ts",
+    "./tokens.css": "./generated/tokens.css",
+    "./theme.css": "./generated/theme.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/contrast.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/contrast.mjs",
+    "contrast": "node scripts/contrast.mjs --write",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "typescript": "5.9.3"
+  }
+}

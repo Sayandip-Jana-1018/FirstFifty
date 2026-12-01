@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="FirstFifty app icon"><title>FirstFifty app icon</title><defs>
+<linearGradient id="firstfifty-icon-fill" x1="0" y1="0" x2="0.35" y2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".78"/>
+  <stop offset=".45" stop-color="#93ffc8" stop-opacity=".42"/>
+  <stop offset="1" stop-color="#25d97c" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="firstfifty-icon-rim" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#ffffff"/>
+  <stop offset=".45" stop-color="#ffffff" stop-opacity=".25"/>
+  <stop offset=".8" stop-color="#93ffc8" stop-opacity=".5"/>
+  <stop offset="1" stop-color="#ffffff" stop-opacity=".95"/>
+</linearGradient>
+<linearGradient id="firstfifty-icon-edge" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#93ffc8" stop-opacity=".9"/><stop offset=".6" stop-color="#25d97c" stop-opacity=".75"/><stop offset="1" stop-color="#0b7a41"/>
+</linearGradient>
+<linearGradient id="firstfifty-icon-spec" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+  <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<filter id="firstfifty-icon-b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="firstfifty-icon-b16" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="firstfifty-icon-b40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="firstfifty-icon-b90" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="90"/></filter>
+<radialGradient id="firstfifty-icon-bg" cx=".28" cy=".18" r="1.05">
+  <stop offset="0" stop-color="#0b7a41"/><stop offset=".55" stop-color="#043a1f"/><stop offset="1" stop-color="#01140a"/>
+</radialGradient>
+<linearGradient id="firstfifty-icon-sheen" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".42" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="firstfifty-icon-g0"><stop offset="0" stop-color="#25d97c" stop-opacity="0.75"/><stop offset=".55" stop-color="#25d97c" stop-opacity="0.34"/><stop offset="1" stop-color="#25d97c" stop-opacity="0"/></radialGradient><radialGradient id="firstfifty-icon-g1"><stop offset="0" stop-color="#0b7a41" stop-opacity="1"/><stop offset=".55" stop-color="#0b7a41" stop-opacity="0.45"/><stop offset="1" stop-color="#0b7a41" stop-opacity="0"/></radialGradient><radialGradient id="firstfifty-icon-g2"><stop offset="0" stop-color="#01140a" stop-opacity="0.9"/><stop offset=".55" stop-color="#01140a" stop-opacity="0.41"/><stop offset="1" stop-color="#01140a" stop-opacity="0"/></radialGradient><radialGradient id="firstfifty-icon-g3"><stop offset="0" stop-color="#25d97c" stop-opacity="0.5"/><stop offset=".55" stop-color="#25d97c" stop-opacity="0.23"/><stop offset="1" stop-color="#25d97c" stop-opacity="0"/></radialGradient><radialGradient id="firstfifty-icon-g4"><stop offset="0" stop-color="#93ffc8" stop-opacity="0.4"/><stop offset=".55" stop-color="#93ffc8" stop-opacity="0.18"/><stop offset="1" stop-color="#93ffc8" stop-opacity="0"/></radialGradient><clipPath id="firstfifty-icon-clip"><path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#firstfifty-icon-bg)"/>
+<ellipse cx="250" cy="170" rx="520" ry="400" fill="url(#firstfifty-icon-g0)"/><ellipse cx="920" cy="430" rx="380" ry="520" fill="url(#firstfifty-icon-g1)"/><ellipse cx="120" cy="920" rx="520" ry="380" fill="url(#firstfifty-icon-g2)"/><ellipse cx="760" cy="1000" rx="480" ry="300" fill="url(#firstfifty-icon-g3)"/><ellipse cx="850" cy="100" rx="260" ry="180" fill="url(#firstfifty-icon-g4)"/>
+<path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z" transform="translate(0 46)" fill="#01140a" opacity=".6" filter="url(#firstfifty-icon-b16)"/>
+<path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z" transform="translate(0 70)" fill="#25d97c" opacity=".35" filter="url(#firstfifty-icon-b40)"/>
+<path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z" transform="translate(4 16)" fill="url(#firstfifty-icon-edge)"/><path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z" transform="translate(2 8)" fill="#93ffc8" opacity=".5"/>
+
+<g clip-path="url(#firstfifty-icon-clip)">
+  <g transform="translate(512 512) scale(1.22) translate(-500 -530)"><rect width="1024" height="1024" fill="url(#firstfifty-icon-bg)"/><ellipse cx="250" cy="170" rx="520" ry="400" fill="url(#firstfifty-icon-g0)"/><ellipse cx="920" cy="430" rx="380" ry="520" fill="url(#firstfifty-icon-g1)"/><ellipse cx="120" cy="920" rx="520" ry="380" fill="url(#firstfifty-icon-g2)"/><ellipse cx="760" cy="1000" rx="480" ry="300" fill="url(#firstfifty-icon-g3)"/><ellipse cx="850" cy="100" rx="260" ry="180" fill="url(#firstfifty-icon-g4)"/></g>
+  <rect x="294.32214765100673" y="185.9172" width="469.43850469798656" height="646.0828" fill="url(#firstfifty-icon-fill)"/>
+  <path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z" fill="none" stroke="#93ffc8" stroke-width="44" opacity=".9" filter="url(#firstfifty-icon-b16)"/>
+  <path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z" fill="none" stroke="#ffffff" stroke-width="10" opacity=".55" filter="url(#firstfifty-icon-b6)"/>
+  <ellipse cx="458.9424691543624" cy="309.13137159999997" rx="194.71925234899328" ry="99.85700591999999" fill="url(#firstfifty-icon-spec)" opacity=".55" transform="rotate(-18 458.9424691543624 309.13137159999997)"/>
+</g>
+<path d="M334.32,792v-560h271.53l-30.74,45.83c-0.96,1.39 -1.53,3.08 -1.53,4.9c0,4.76 3.86,8.62 8.62,8.62h9.96l-29.02,42.13h-112.32v142.07h229.26v101.48h-229.26v214.98zM632.69,225.92h91.07v101.48h-133.6l31.53,-45.77c1,-1.41 1.58,-3.12 1.58,-4.98c0,-4.76 -3.86,-8.62 -8.62,-8.62l-10.2,0z" fill="none" stroke="url(#firstfifty-icon-rim)" stroke-width="5"/>
+<rect width="1024" height="1024" fill="url(#firstfifty-icon-sheen)"/>
+</svg>

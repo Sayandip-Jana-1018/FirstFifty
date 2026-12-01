@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@firstfifty/brand"],
+  transpilePackages: ["@firstfifty/brand", "@firstfifty/design-tokens", "@firstfifty/glass-web"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
