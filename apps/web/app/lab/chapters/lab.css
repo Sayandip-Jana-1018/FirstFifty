@@ -1,0 +1,58 @@
+/* /lab/chapters controls. Tokens only. */
+@layer components {
+  .ffp-lab {
+    min-height: 100svh;
+  }
+  .ffp-lab__bar {
+    position: fixed;
+    left: 50%;
+    bottom: var(--ff-space-3);
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ff-space-2) var(--ff-space-4);
+    width: max-content;
+    max-width: calc(100% - 2 * var(--ff-space-3));
+    padding: var(--ff-space-2) var(--ff-space-3);
+    translate: -50% 0;
+    font-size: var(--ff-font-size-13);
+    font-weight: var(--ff-font-weight-semibold);
+  }
+  .ffp-lab__group,
+  .ffp-lab__scrub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ff-space-1);
+  }
+  .ffp-lab__scrub input[type="range"] {
+    width: 220px;
+    min-height: var(--ff-size-target);
+    accent-color: var(--ff-accent-fill);
+  }
+  .ffp-lab__out {
+    min-width: 3.5ch;
+    font-variant-numeric: tabular-nums;
+  }
+  .ffp-lab__check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ff-space-1);
+    min-height: var(--ff-size-target);
+    padding: 0 var(--ff-space-1);
+    cursor: pointer;
+  }
+  .ffp-lab__check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ff-accent-fill);
+  }
+  .ffp-lab__check:focus-within,
+  .ffp-lab__scrub input[type="range"]:focus-visible {
+    outline: 2px solid var(--ff-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--ff-radius-chip);
+  }
+}

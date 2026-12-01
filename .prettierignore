@@ -8,3 +8,4 @@ prototypes/
 assets-src/
 **/evidence/
 *.md
+**/public/hero/detect-gpu/
