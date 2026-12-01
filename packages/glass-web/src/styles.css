@@ -1,0 +1,539 @@
+/*
+ * @firstfifty/glass-web styles. Import once, after @firstfifty/design-tokens/tokens.css.
+ * Every value comes from a token (--ff-*). Glass here is CSS glass (tiers B and C in
+ * DESIGN-SYSTEM.md): blur and saturation of what is behind, a tint, a gradient hairline, an inner
+ * glow and a specular rim, in the manner of SplitIT's glass (src/styles/glass.css,
+ * src/styles/themes/dark.css "Liquid glass", src/components/ui/button.module.css).
+ *
+ * Everything sits in @layer components, so Tailwind utilities (and any app's own layers after it)
+ * can override a component's spacing or display without !important.
+ */
+
+@property --ff-g-hover {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  /* ── The liquid world ─────────────────────────────────────────── */
+
+  .ff-liquid {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--ff-world-a0);
+    contain: strict;
+  }
+
+  /* Fixed to the screen, as tall as the screen with a phone's address bar hidden (SplitIT glass.css:25-35). */
+  .ff-liquid--fixed {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+  }
+
+  .ff-liquid__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity var(--ff-duration-base) var(--ff-ease-standard);
+  }
+
+  .ff-liquid[data-renderer="css"] .ff-liquid__canvas {
+    display: none;
+  }
+
+  .ff-liquid[data-renderer="webgl"][data-painted] .ff-liquid__canvas {
+    opacity: 1;
+  }
+
+  /* The poster: the CSS fallback, and what the canvas fades in over. Four soft masses drift on the compositor. */
+  .ff-liquid__poster {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(172deg, var(--ff-world-a0) 8%, var(--ff-world-a1) 100%);
+  }
+
+  .ff-liquid[data-renderer="webgl"][data-painted] .ff-liquid__poster {
+    visibility: hidden;
+    transition: visibility 0s linear var(--ff-duration-slow);
+  }
+
+  .ff-liquid__poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: oklch(0 0 0 / calc(var(--ff-world-shade, 0) * 0.55));
+  }
+
+  .ff-liquid__poster > i {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 34% 30%,
+      color-mix(in oklab, var(--ff-world-glow) 55%, var(--ff-world-c1)) 0%,
+      var(--ff-world-c1) 18%,
+      var(--ff-world-c2) 52%,
+      transparent 70%
+    );
+    will-change: transform;
+    animation: ff-drift-a 34s ease-in-out infinite alternate;
+  }
+
+  .ff-liquid__poster > i:nth-child(1) {
+    left: -14vmax;
+    top: -20vmax;
+    width: 72vmax;
+  }
+
+  .ff-liquid__poster > i:nth-child(2) {
+    right: -18vmax;
+    top: 16vh;
+    width: 54vmax;
+    animation-name: ff-drift-b;
+    animation-duration: 41s;
+  }
+
+  .ff-liquid__poster > i:nth-child(3) {
+    left: 10vw;
+    bottom: -34vmax;
+    width: 68vmax;
+    animation-name: ff-drift-c;
+    animation-duration: 47s;
+  }
+
+  .ff-liquid__poster > i:nth-child(4) {
+    right: 12vw;
+    top: -8vmax;
+    width: 28vmax;
+    opacity: 0.85;
+    animation-name: ff-drift-b;
+    animation-duration: 29s;
+    animation-direction: alternate-reverse;
+  }
+
+  .ff-liquid[data-paused] .ff-liquid__poster > i,
+  .ff-liquid[data-renderer="webgl"][data-painted] .ff-liquid__poster > i {
+    animation-play-state: paused;
+  }
+
+  @keyframes ff-drift-a {
+    to {
+      transform: translate3d(16vw, 12vh, 0) scale(1.08);
+    }
+  }
+
+  @keyframes ff-drift-b {
+    to {
+      transform: translate3d(-14vw, 18vh, 0) scale(0.92);
+    }
+  }
+
+  @keyframes ff-drift-c {
+    to {
+      transform: translate3d(12vw, -16vh, 0) scale(1.1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ff-liquid__poster > i {
+      animation: none;
+    }
+  }
+
+  /* Words straight on the liquid: display sizes only, with SplitIT's ink shadow (dark.css:125). */
+  .ff-on-liquid {
+    text-shadow: 0 1px 14px var(--ff-ink-shadow);
+  }
+
+  /* Body copy over the liquid sits on a scrim (CONTRAST.md: 4.5:1 over every world). */
+  .ff-scrim {
+    background: var(--ff-scrim);
+    border-radius: var(--ff-radius-card);
+  }
+
+  /* ── Glass surfaces ───────────────────────────────────────────── */
+
+  .ff-glass {
+    --g-fill: var(--ff-glass-frost-fill);
+    --g-blur: var(--ff-glass-frost-blur);
+    --g-sat: var(--ff-glass-frost-saturate);
+    --g-hs: var(--ff-glass-frost-hairline-start);
+    --g-he: var(--ff-glass-frost-hairline-end);
+    --g-glow: var(--ff-glass-frost-inner-glow);
+    --g-spec: var(--ff-glass-frost-specular);
+    --g-radius: var(--ff-radius-card);
+    --g-shadow: var(--ff-shadow-raised);
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--g-radius);
+    color: var(--ff-fg-primary);
+    background:
+      linear-gradient(
+        oklch(1 0 0 / calc(var(--ff-g-hover) * 0.07)),
+        oklch(1 0 0 / calc(var(--ff-g-hover) * 0.07))
+      ),
+      linear-gradient(180deg, var(--g-glow), transparent 48%), var(--g-fill);
+    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+    backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
+    box-shadow: var(--g-shadow);
+  }
+
+  /* The gradient hairline: bright where the light comes from (top left), fading round the far side. */
+  .ff-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      155deg,
+      var(--g-hs),
+      var(--g-he) 34%,
+      var(--g-he) 66%,
+      color-mix(in oklab, var(--g-hs) 55%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  /* Specular rim and inner glow (SplitIT's --glass-inset and the shader's rim light, glass.css:79-83). */
+  .ff-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      120% 70% at 14% -8%,
+      color-mix(in oklab, var(--g-spec) 60%, transparent),
+      transparent 46%
+    );
+    box-shadow:
+      inset 0 1px 0.5px var(--g-spec),
+      inset 0 -1px 1px color-mix(in oklab, var(--g-glow) 60%, transparent),
+      inset 0 0 24px color-mix(in oklab, var(--g-glow) 70%, transparent);
+    pointer-events: none;
+  }
+
+  .ff-glass[data-material="clear"] {
+    --g-fill: var(--ff-glass-clear-fill);
+    --g-blur: var(--ff-glass-clear-blur);
+    --g-sat: var(--ff-glass-clear-saturate);
+    --g-hs: var(--ff-glass-clear-hairline-start);
+    --g-he: var(--ff-glass-clear-hairline-end);
+    --g-glow: var(--ff-glass-clear-inner-glow);
+    --g-spec: var(--ff-glass-clear-specular);
+  }
+
+  .ff-glass[data-material="tint"],
+  .ff-glass[data-material="prism"] {
+    --g-fill: var(--ff-glass-tint-fill);
+    --g-blur: var(--ff-glass-tint-blur);
+    --g-sat: var(--ff-glass-tint-saturate);
+    --g-hs: var(--ff-glass-tint-hairline-start);
+    --g-he: var(--ff-glass-tint-hairline-end);
+    --g-glow: var(--ff-glass-tint-inner-glow);
+    --g-spec: var(--ff-glass-tint-specular);
+    color: var(--ff-on-accent);
+  }
+
+  /* Prism: refraction is tier A only (a later WebGL pass); in CSS it is tint with chromatic edges. */
+  .ff-glass[data-material="prism"] {
+    --g-fill: var(--ff-glass-prism-fill);
+    --g-blur: var(--ff-glass-prism-blur);
+    --g-sat: var(--ff-glass-prism-saturate);
+    --g-hs: var(--ff-glass-prism-hairline-start);
+    --g-spec: var(--ff-glass-prism-specular);
+  }
+
+  .ff-glass[data-material="prism"]::before {
+    padding: 1.5px;
+    background: linear-gradient(
+      135deg,
+      var(--ff-glass-prism-edge-a),
+      var(--g-hs) 30%,
+      var(--g-he) 62%,
+      var(--ff-glass-prism-edge-b)
+    );
+  }
+
+  .ff-glass[data-material="solid"] {
+    --g-fill: var(--ff-glass-solid-fill);
+    --g-hs: var(--ff-glass-solid-hairline-start);
+    --g-he: var(--ff-glass-solid-hairline-end);
+    --g-glow: var(--ff-glass-solid-inner-glow);
+    --g-spec: var(--ff-glass-solid-specular);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ff-glass[data-radius="chip"] {
+    --g-radius: var(--ff-radius-chip);
+  }
+  .ff-glass[data-radius="input"] {
+    --g-radius: var(--ff-radius-input);
+  }
+  .ff-glass[data-radius="tile"] {
+    --g-radius: var(--ff-radius-tile);
+  }
+  .ff-glass[data-radius="sheet"] {
+    --g-radius: var(--ff-radius-sheet);
+  }
+  .ff-glass[data-radius="hero"] {
+    --g-radius: var(--ff-radius-hero);
+  }
+  .ff-glass[data-radius="pill"] {
+    --g-radius: var(--ff-radius-pill);
+  }
+
+  .ff-glass[data-elevation="flat"] {
+    --g-shadow: none;
+  }
+  .ff-glass[data-elevation="floating"] {
+    --g-shadow: var(--ff-shadow-floating);
+  }
+  .ff-glass[data-elevation="overlay"] {
+    --g-shadow: var(--ff-shadow-overlay);
+  }
+
+  /* Glass inside glass takes a tint only: its parent already blurred what is behind (SplitIT glass.css:135-140). */
+  .ff-glass .ff-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Without backdrop-filter, a glass that should be read becomes solid. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ff-glass:is([data-material="frost"], [data-material="clear"]) {
+      --g-fill: var(--ff-glass-solid-fill);
+    }
+  }
+
+  /* Reduced transparency and more contrast: glass.solid; actions keep their accent, opaque. */
+  @media (prefers-reduced-transparency: reduce) {
+    .ff-glass {
+      --g-fill: var(--ff-glass-solid-fill);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .ff-glass:is([data-material="tint"], [data-material="prism"]) {
+      --g-fill: var(--ff-accent-fill);
+    }
+  }
+
+  :root[data-transparency="reduce"] .ff-glass {
+    --g-fill: var(--ff-glass-solid-fill);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :root[data-transparency="reduce"] .ff-glass:is([data-material="tint"], [data-material="prism"]) {
+    --g-fill: var(--ff-accent-fill);
+  }
+
+  @media (prefers-contrast: more) {
+    .ff-glass {
+      --g-fill: var(--ff-glass-solid-fill);
+      --g-hs: var(--ff-border-strong);
+      --g-he: var(--ff-border-strong);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .ff-glass:is([data-material="tint"], [data-material="prism"]) {
+      --g-fill: var(--ff-accent-fill);
+    }
+  }
+
+  /* ── Interactive glass: buttons and tiles ─────────────────────── */
+
+  .ff-press {
+    cursor: pointer;
+    border: 0;
+    font: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    transition:
+      --ff-g-hover var(--ff-duration-quick) var(--ff-ease-standard),
+      transform var(--ff-duration-instant) var(--ff-ease-standard),
+      box-shadow var(--ff-duration-base) var(--ff-ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ff-press:hover {
+      --ff-g-hover: 1;
+    }
+  }
+
+  .ff-press:active {
+    transform: scale(0.97);
+  }
+
+  /* Focus: 2 px in the accent with a 2 px contrasting offset, visible on any glass. */
+  .ff-press:focus-visible {
+    outline: 2px solid var(--ff-focus-ring);
+    outline-offset: 2px;
+    box-shadow:
+      0 0 0 2px var(--ff-focus-offset),
+      var(--g-shadow);
+  }
+
+  .ff-press:disabled,
+  .ff-press[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ff-press {
+      transition: --ff-g-hover var(--ff-duration-quick) linear;
+    }
+    .ff-press:active {
+      transform: none;
+    }
+  }
+
+  /* Pill buttons (SplitIT button.module.css: 44 / 48 / 54 px tall, semibold, tight tracking). */
+  .ff-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ff-space-2);
+    min-width: var(--ff-size-target);
+    min-height: var(--ff-size-control-md);
+    max-width: 100%;
+    padding: 0 calc(var(--ff-space-5) + 2px);
+    font-family: var(--ff-font-family-sans);
+    font-size: 15px;
+    font-weight: var(--ff-font-weight-semibold);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .ff-button[data-size="sm"] {
+    min-height: var(--ff-size-target);
+    padding: 0 var(--ff-space-4);
+    font-size: var(--ff-font-size-14);
+  }
+
+  .ff-button[data-size="lg"] {
+    min-height: var(--ff-size-control-lg);
+    padding: 0 calc(var(--ff-space-6) + 4px);
+    font-size: var(--ff-font-size-16);
+  }
+
+  .ff-button[data-full-width] {
+    width: 100%;
+  }
+
+  .ff-button[data-icon-only] {
+    padding: 0;
+    aspect-ratio: 1;
+  }
+
+  .ff-button[data-material="tint"] {
+    --g-shadow: 0 10px 28px -8px var(--ff-accent-glow), 0 2px 6px oklch(0 0 0 / 0.18);
+  }
+
+  .ff-button__icon {
+    display: inline-flex;
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+
+  .ff-button__icon > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ff-button__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ff-spinner {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: ff-spin 0.75s linear infinite;
+  }
+
+  @keyframes ff-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* Tiles (SplitIT's quick actions on home-emerald.webp: icon over label). */
+  .ff-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ff-space-2);
+    min-width: 88px;
+    min-height: 96px;
+    padding: var(--ff-space-4) var(--ff-space-3);
+    font-family: var(--ff-font-family-sans);
+    font-size: 15px;
+    font-weight: var(--ff-font-weight-semibold);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .ff-tile__icon {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+  }
+
+  .ff-tile__icon > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ff-tile__detail {
+    font-size: var(--ff-font-size-13);
+    font-weight: var(--ff-font-weight-medium);
+    color: var(--ff-fg-secondary);
+  }
+
+  .ff-tile:is([data-material="tint"], [data-material="prism"]) .ff-tile__detail {
+    color: inherit;
+  }
+
+  @media print {
+    .ff-liquid {
+      display: none;
+    }
+    .ff-glass {
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}

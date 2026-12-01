@@ -1,0 +1,109 @@
+{
+  "$description": "Accent themes, set with data-accent. Each is one hue, how vivid it runs and how light a filled control is; every accent colour derives from these three numbers, as in SplitIT (src/lib/glass/palette.ts:100-133, src/styles/themes/accents.css). Brand is signal green (ADR-0013).",
+  "accent": {
+    "signal": {
+      "$description": "Signal green, the brand hue (ADR-0013): fill is the logo's bright #25D97C, words on it its deep #01140A. SplitIT's emerald theme is the model.",
+      "hue": {
+        "$type": "number",
+        "$value": 154
+      },
+      "chroma": {
+        "$type": "number",
+        "$value": 0.95
+      },
+      "fill": {
+        "$type": "number",
+        "$value": 0.78
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.signal.deep}"
+      }
+    },
+    "teal": {
+      "$description": "SplitIT 'perpetuity' (Teal).",
+      "hue": {
+        "$type": "number",
+        "$value": 182
+      },
+      "chroma": {
+        "$type": "number",
+        "$value": 0.8
+      },
+      "fill": {
+        "$type": "number",
+        "$value": 0.79
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.23, 0.045, 182]
+        }
+      }
+    },
+    "indigo": {
+      "$description": "SplitIT 'cosmic-night' (Indigo).",
+      "hue": {
+        "$type": "number",
+        "$value": 277
+      },
+      "chroma": {
+        "$type": "number",
+        "$value": 1
+      },
+      "fill": {
+        "$type": "number",
+        "$value": 0.54
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0]
+        }
+      }
+    },
+    "amethyst": {
+      "$description": "SplitIT 'amethyst-haze', its default palette (landing-amethyst.webp).",
+      "hue": {
+        "$type": "number",
+        "$value": 293
+      },
+      "chroma": {
+        "$type": "number",
+        "$value": 1
+      },
+      "fill": {
+        "$type": "number",
+        "$value": 0.54
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0]
+        }
+      }
+    },
+    "brand": {
+      "$description": "The brand accent: signal green (ADR-0013). Changing the brand hue is this one group.",
+      "hue": {
+        "$type": "number",
+        "$value": "{accent.signal.hue}"
+      },
+      "chroma": {
+        "$type": "number",
+        "$value": "{accent.signal.chroma}"
+      },
+      "fill": {
+        "$type": "number",
+        "$value": "{accent.signal.fill}"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{accent.signal.on-accent}"
+      }
+    }
+  }
+}

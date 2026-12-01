@@ -1,0 +1,34 @@
+{
+  "name": "@firstfifty/glass-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Liquid Glass 2.0 for the web: the LiquidWorld background (WebGL, CSS fallback) and glass components, ported from SplitIT.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@firstfifty/design-tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
+  }
+}

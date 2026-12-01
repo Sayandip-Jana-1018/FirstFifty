@@ -12,11 +12,14 @@ Design is Sayandip's favourite part of this product and its first impression. Th
 7. **Performance is design.** A beautiful frame that drops to 30 fps on a mid-range phone is a bad design.
 
 ## What we inherit from SplitIT
-SplitIT ships a Liquid Glass UI with 16 colour themes and 5 kinds of glass, in dark and light, drawn on the web by its own WebGL engine (with coins that turn and split) and on mobile with Skia. Phase 0 reads its code (local clone at `C:\Users\Sayan\Desktop\Projects\SplitX`, read-only) and records here which recipes we keep, what we change, and why. Don't copy blindly: this product is denser (long lists of jobs rather than a few balances), so readability rules are stricter.
+SplitIT ships a Liquid Glass UI: a WebGL liquid wall (seven drifting masses and a drifting light) behind every page, glass surfaces that bend it, a quality governor, one-hue palettes in dark and light, and the same liquid on mobile through Skia. The archaeology (with file:line references and exact values) and the keep/change/drop table are in [SPLITIT-ARCHAEOLOGY.md](SPLITIT-ARCHAEOLOGY.md). In short:
+- **Kept:** the liquid's motion and shader, colour ripples, the governor's rules, the one-hue accent model (hue, chroma, fill lightness), the CSS glass recipe (tint, gradient hairline, inner glow, specular rim), Plus Jakarta Sans and pill sizes, lazy loading and the CSS fallback. Ported into `packages/glass-web` (`LiquidWorld`, `GlassSurface`, `GlassButton`, `GlassTile`) and `packages/design-tokens`.
+- **Changed:** 4 accents (brand signal green, teal, indigo, amethyst) instead of 30; story worlds and moods for hero v2 (indigo calm, crimson storm, electric, brand green); denser-content contrast (frost 0.68 alpha, solid text colours, every text token proven at 4.5:1 on frost over every content world in `packages/design-tokens/CONTRAST.md`); fixed status hues; DPR clamps in the governor's levels.
+- **Dropped for now:** per-surface refracted WebGL glass (tier A comes later from SplitIT's glass shader, two elements per screen at most), user-chosen glass styles, coins and other money-specific moments.
 
 ## Token architecture
 - Three tiers: **primitives** (raw values such as `blue.500`, `blur.24`), **semantic** (meaning, such as `surface.glass.frost`, `text.primary`, `status.verified`), **component** (`jobCard.background`, `tabBar.blur`). Components use only semantic or component tokens.
-- Source format: W3C Design Tokens (DTCG JSON) in `packages/design-tokens`, built with Style Dictionary into CSS variables (web), a Tailwind 4 theme, and a TypeScript theme object for React Native and Skia.
+- Source format: W3C Design Tokens (DTCG JSON) in `packages/design-tokens`, built by a small dependency-free script (instead of Style Dictionary) into CSS variables (web), a Tailwind 4 theme, and a TypeScript theme object for React Native and Skia; the build also runs the contrast check.
 - Modes: `dark` (default) and `light`; accents via `data-accent` on the web and a theme context on mobile; motion and transparency preferences are modes too.
 
 ## Colour

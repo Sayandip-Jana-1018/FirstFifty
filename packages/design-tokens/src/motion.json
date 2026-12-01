@@ -1,0 +1,48 @@
+{
+  "$description": "Motion tokens from docs/design/MOTION-3D.md (Motion tokens). Springs are calibrated by feel on a real phone in Phase 0.",
+  "duration": {
+    "$type": "duration",
+    "instant": {
+      "$value": { "value": 100, "unit": "ms" },
+      "$description": "Press feedback, toggles."
+    },
+    "quick": {
+      "$value": { "value": 180, "unit": "ms" },
+      "$description": "Small transitions, tooltips."
+    },
+    "base": { "$value": { "value": 240, "unit": "ms" }, "$description": "Most UI transitions." },
+    "slow": {
+      "$value": { "value": 400, "unit": "ms" },
+      "$description": "Sheets, page transitions."
+    },
+    "cinematic": {
+      "$value": { "value": 800, "unit": "ms" },
+      "$description": "Hero beats, shortest (800-1,600 ms; never blocking input)."
+    },
+    "cinematic-long": { "$value": { "value": 1600, "unit": "ms" } },
+    "world": {
+      "$value": { "value": 1100, "unit": "ms" },
+      "$description": "A LiquidWorld change of world when not scrubbed by scroll (SplitIT's RIPPLE_MS, engine.ts:119)."
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.2, 0, 0, 1], "$description": "Most movement." },
+    "emphasized": {
+      "$value": [0.05, 0.7, 0.1, 1],
+      "$description": "Arrivals that should feel alive."
+    },
+    "exit": { "$value": [0.3, 0, 1, 1], "$description": "Leaving the screen." }
+  },
+  "spring": {
+    "$type": "number",
+    "$description": "Stiffness and damping pairs for Motion, Reanimated withSpring and GSAP (calibrate).",
+    "snappy": { "stiffness": { "$value": 400 }, "damping": { "$value": 30 } },
+    "gentle": { "stiffness": { "$value": 170 }, "damping": { "$value": 26 } },
+    "bouncy": { "stiffness": { "$value": 260 }, "damping": { "$value": 18 } }
+  },
+  "stagger": {
+    "list": { "$type": "duration", "$value": { "value": 30, "unit": "ms" } },
+    "list-max-items": { "$type": "number", "$value": 8 }
+  }
+}

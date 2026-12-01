@@ -1,0 +1,544 @@
+{
+  "$description": "Tier 1: raw values. Components never use these directly; semantic tokens point at them. Colours are OKLCH (DTCG 2025.10 colour format).",
+  "color": {
+    "$type": "color",
+    "ink": {
+      "$description": "Cool neutrals for dark mode (hue 268). 11 steps; calibrate.",
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.985, 0.004, 268]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.94, 0.01, 268]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.87, 0.014, 268]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.78, 0.018, 268]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.66, 0.022, 268]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.54, 0.024, 268]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.43, 0.024, 268]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.34, 0.022, 268]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.26, 0.02, 268]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.19, 0.018, 268]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.13, 0.016, 268]
+        }
+      }
+    },
+    "mist": {
+      "$description": "Soft neutrals for light mode (hue 250). 11 steps; calibrate.",
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.992, 0.003, 250]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.968, 0.006, 250]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.925, 0.01, 250]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.86, 0.014, 250]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.74, 0.018, 250]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.02, 250]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.48, 0.022, 250]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.39, 0.024, 250]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.026, 250]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.24, 0.028, 250]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.18, 0.03, 250]
+        }
+      }
+    },
+    "signal": {
+      "$description": "Signal green, the brand hue (ADR-0013; packages/brand hue). The logo's hex values converted to OKLCH; keep the two in step.",
+      "bright": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.78, 0.1896, 153.7]
+        },
+        "$description": "#25D97C"
+      },
+      "mid": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.5095, 0.1272, 153.2]
+        },
+        "$description": "#0B7A41"
+      },
+      "base": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3075, 0.0723, 155.3]
+        },
+        "$description": "#043A1F"
+      },
+      "deep": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.1699, 0.0357, 160.5]
+        },
+        "$description": "#01140A"
+      },
+      "glow": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.9202, 0.1269, 160.3]
+        },
+        "$description": "#93FFC8"
+      },
+      "tint": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.9874, 0.018, 161.1]
+        },
+        "$description": "#F1FFF7"
+      },
+      "on-light": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.509, 0.1293, 152.5]
+        },
+        "$description": "#0A7A3F"
+      }
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [1, 0, 0]
+      }
+    },
+    "black": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0, 0, 0]
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "chip": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "input": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "card": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "tile": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "SplitIT's tiles (tokens.css --radius-2xl)."
+    },
+    "sheet": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "hero": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "0-5": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "14": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "target": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Smallest touch target (WCAG 2.5.5 / iOS 44 pt)."
+    },
+    "control-md": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "control-lg": {
+      "$value": {
+        "value": 54,
+        "unit": "px"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["var(--font-jakarta)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        "$description": "Plus Jakarta Sans (OFL), SplitIT's face, loaded by next/font as --font-jakarta."
+      },
+      "display": {
+        "$value": "{font.family.sans}"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "12": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "13": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "14": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "18": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "20": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "24": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "30": {
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "36": {
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "48": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "60": {
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        }
+      },
+      "72": {
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        }
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "leading": {
+      "$type": "number",
+      "display": {
+        "$value": 1.2
+      },
+      "body": {
+        "$value": 1.45
+      }
+    }
+  },
+  "blur": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 900,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1200,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      }
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "Depth layers (DESIGN-SYSTEM.md, Depth and elevation).",
+    "base": {
+      "$value": 0
+    },
+    "raised": {
+      "$value": 1
+    },
+    "floating": {
+      "$value": 2
+    },
+    "overlay": {
+      "$value": 3
+    },
+    "modal": {
+      "$value": 4
+    },
+    "toast": {
+      "$value": 5
+    }
+  }
+}

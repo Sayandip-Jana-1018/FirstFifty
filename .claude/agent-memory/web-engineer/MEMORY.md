@@ -1,0 +1,1 @@
+- [Windows check quirks](env_windows_checks.md) — CRLF breaks local prettier --check; Playwright + system Chrome on the Intel iGPU; orphaned dev servers
