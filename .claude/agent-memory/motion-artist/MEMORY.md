@@ -1,2 +1,3 @@
 - [Hero perf findings](project_hero_perf_findings.md) — Chrome uses the Intel iGPU here; MTM FBO cost; worker GPU probe for TBT; pane FPS is throttled
 - [Hero demo layout](project_hero_demo_layout.md) — static-first copy, canvases for display words (LCP), scripting media query for zero CLS
+- [Blender session safety](project_blender_session_safety.md) — 5.3 glTF export crash on multi-scene files; build/export in background, connector for viewing

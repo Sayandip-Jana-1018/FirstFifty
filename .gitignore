@@ -55,3 +55,7 @@ assets-src/**/renders/
 Thumbs.db
 .idea/
 *.log
+
+# Python caches
+__pycache__/
+*.pyc

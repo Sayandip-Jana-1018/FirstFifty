@@ -1,0 +1,434 @@
+{
+ "asset": "the Applicant (hero v2 cast)",
+ "generated": "2026-12-01",
+ "source": "assets-src/hero-v2/applicants.blend + scripts/ (procedural, all ours; see assets/LICENSES.md)",
+ "space": "glTF metres: +Y up, faces +Z, origin at the feet, transforms applied. The character's left is +X; the phone is in the right hand (-X).",
+ "files": {
+  "lod0": {
+   "file": "applicant.glb",
+   "bytes": 17132,
+   "triangles": 1220,
+   "vertices": 677,
+   "budget": 1500
+  },
+  "lod1": {
+   "file": "applicant-lod1.glb",
+   "bytes": 9000,
+   "triangles": 476,
+   "vertices": 279,
+   "budget": 500
+  },
+  "atlas": {
+   "png": "expressions.png",
+   "webp": "expressions.webp",
+   "avif": "expressions.avif",
+   "bytes": {
+    "png": 306107,
+    "webp": 116552,
+    "avif": 28931
+   }
+  }
+ },
+ "bounds": {
+  "min": [
+   -0.3422,
+   0.0002,
+   -0.3025
+  ],
+  "max": [
+   0.3871,
+   1.7,
+   0.3674
+  ]
+ },
+ "crowd": {
+  "desktop": 300,
+  "mobile": 80,
+  "drawCalls": "one per LOD (single primitive, single material)"
+ },
+ "attributes": {
+  "POSITION": "float32 (not quantised, so mesh.geometry needs no node transform)",
+  "NORMAL": "int16 normalised (KHR_mesh_quantization)",
+  "TEXCOORD_0": "uint16 normalised. Display surfaces span exactly 0-1 over their own panel, v growing upwards: visor face (part 5, mask 1) and phone screen (part 4, mask 1). Shells: front planar projection u = 0.5 + x/0.8, v = y/1.7 (handy for gradients).",
+  "TEXCOORD_1": "float32. x = part id (0 body, 1 head, 2 left arm, 3 right arm, 4 phone, 5 visor); y = display mask (1 on the visor face and the phone screen, else 0)."
+ },
+ "parts": [
+  {
+   "id": 0,
+   "name": "body",
+   "pivot": "root",
+   "note": "torso and both legs (flat soles at y = 0)"
+  },
+  {
+   "id": 1,
+   "name": "head",
+   "pivot": "neck"
+  },
+  {
+   "id": 2,
+   "name": "armL",
+   "pivot": "shoulderL"
+  },
+  {
+   "id": 3,
+   "name": "armR",
+   "pivot": "shoulderR"
+  },
+  {
+   "id": 4,
+   "name": "phone",
+   "pivot": "wristR",
+   "parent": "armR"
+  },
+  {
+   "id": 5,
+   "name": "visor",
+   "pivot": "neck",
+   "parent": "head",
+   "note": "rim (mask 0) + display face (mask 1)"
+  }
+ ],
+ "pivots": {
+  "root": [
+   0,
+   0,
+   0
+  ],
+  "neck": [
+   0,
+   1,
+   0
+  ],
+  "shoulderL": [
+   0.232,
+   0.845,
+   0
+  ],
+  "shoulderR": [
+   -0.232,
+   0.845,
+   0
+  ],
+  "wristR": [
+   -0.162,
+   0.63,
+   0.285
+  ]
+ },
+ "visor": {
+  "centre": [
+   0,
+   1.325,
+   0.3207
+  ],
+  "normal": [
+   0,
+   0,
+   1
+  ],
+  "faceSizeM": [
+   0.4584,
+   0.296
+  ]
+ },
+ "phoneScreen": {
+  "centre": [
+   -0.1589,
+   0.7013,
+   0.2742
+  ],
+  "normal": [
+   0.1697,
+   0.788,
+   -0.5918
+  ],
+  "up": [
+   -0.2172,
+   0.6157,
+   0.7575
+  ],
+  "sizeM": [
+   0.089,
+   0.179
+  ]
+ },
+ "triangles": {
+  "lod0": {
+   "total": 1220,
+   "byPart": {
+    "body": 416,
+    "head": 400,
+    "armL": 96,
+    "armR": 96,
+    "phone": 92,
+    "visor": 120
+   }
+  },
+  "lod1": {
+   "total": 476,
+   "byPart": {
+    "body": 172,
+    "head": 144,
+    "armL": 48,
+    "armR": 48,
+    "phone": 28,
+    "visor": 36
+   }
+  }
+ },
+ "atlas": {
+  "size": [
+   1024,
+   512
+  ],
+  "columns": 4,
+  "rows": 2,
+  "cell": 256,
+  "order": [
+   "anxious",
+   "refreshing",
+   "slumped",
+   "shocked",
+   "wonder",
+   "joy",
+   "star-eyes",
+   "cheering"
+  ],
+  "index": {
+   "anxious": 0,
+   "refreshing": 1,
+   "slumped": 2,
+   "shocked": 3,
+   "wonder": 4,
+   "joy": 5,
+   "star-eyes": 6,
+   "cheering": 7
+  },
+  "alpha": "straight (unpremultiplied), transparent background; white emissive glyphs with a baked soft halo, coloured accents (sweat drop, blush, gold stars, confetti)",
+  "sampling": "col = i % 4, row = floor(i / 4); uvAtlas = ((col + uv0.x) / 4, (1 - row + uv0.y) / 2) with the texture uploaded flipY = true (three.js TextureLoader default).",
+  "faceAspect": 1.549,
+  "note": "Cells are square but drawn in visor metres, so glyphs look right on the 1.55:1 face. Readable at a 40 px tall face."
+ },
+ "poses": {
+  "rest": {
+   "head": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "armL": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "armR": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "phone": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "root": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "lift": 0,
+   "squash": 1
+  },
+  "refresh": {
+   "head": [
+    0.13917,
+    0,
+    0,
+    0.99027
+   ],
+   "armL": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "armR": [
+    -0.06976,
+    0,
+    0,
+    0.99756
+   ],
+   "phone": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "root": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "lift": 0,
+   "squash": 1
+  },
+  "slump": {
+   "head": [
+    0.22474,
+    -0.00981,
+    -0.0425,
+    0.97344
+   ],
+   "armL": [
+    -0.05226,
+    0.00274,
+    -0.05226,
+    0.99726
+   ],
+   "armR": [
+    0.08716,
+    0,
+    0,
+    0.99619
+   ],
+   "phone": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "root": [
+    0.04362,
+    0,
+    0,
+    0.99905
+   ],
+   "lift": 0,
+   "squash": 0.95
+  },
+  "flinch": {
+   "head": [
+    -0.08716,
+    0,
+    0,
+    0.99619
+   ],
+   "armL": [
+    -0.11825,
+    -0.02948,
+    0.24012,
+    0.96306
+   ],
+   "armR": [
+    -0.15584,
+    0.01363,
+    -0.08608,
+    0.98393
+   ],
+   "phone": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "root": [
+    -0.05234,
+    0,
+    0,
+    0.99863
+   ],
+   "lift": 0,
+   "squash": 0.97
+  },
+  "cheer": {
+   "head": [
+    -0.10453,
+    0,
+    0,
+    0.99452
+   ],
+   "armL": [
+    -0.01923,
+    -0.06705,
+    0.95892,
+    0.27497
+   ],
+   "armR": [
+    -0.77095,
+    -0.35084,
+    -0.07531,
+    0.52619
+   ],
+   "phone": [
+    0.09055,
+    -0.18578,
+    -0.88981,
+    0.40684
+   ],
+   "root": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "lift": 0,
+   "squash": 1.03
+  },
+  "phoneUp": {
+   "head": [
+    0.10453,
+    0,
+    0,
+    0.99452
+   ],
+   "armL": [
+    -0.0871,
+    0.00304,
+    -0.03477,
+    0.99559
+   ],
+   "armR": [
+    -0.29237,
+    0,
+    0,
+    0.9563
+   ],
+   "phone": [
+    0.56304,
+    -0.21069,
+    -0.1191,
+    0.7902
+   ],
+   "root": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "lift": 0,
+   "squash": 0.99
+  }
+ },
+ "vertexShader": [
+  "Rotations are unit quaternions [x, y, z, w] in model space; slerp from identity by a weight (0-1) per instance to animate.",
+  "phone (4): p = q.phone * (p - wristR) + wristR, then the armR rotation below (the phone rides on the right arm).",
+  "armR (3) and phone (4): p = q.armR * (p - shoulderR) + shoulderR.   armL (2): p = q.armL * (p - shoulderL) + shoulderL.",
+  "head (1) and visor (5): p = q.head * (p - neck) + neck.",
+  "all parts, last: squash s about the feet (x, z) /= sqrt(s), y *= s; then p = q.root * p; then y += lift.",
+  "Rotate normals by the same quaternions. Idle sway = small q.root about Z; refresh nod = head about +X (positive = nod down); flinch, slump, cheer and phoneUp are in poses; a jump = lift with squash 0.9 at take-off and 1.05 in the air; the stadium wave = cheer weight driven by sin(phase - x * k).",
+  "Suggested per-instance attributes: tint (vec3), expression index (float, can cross-fade two cells), pose weights, phase, lift."
+ ],
+ "notes": [
+  "Both GLBs require EXT_meshopt_compression and KHR_mesh_quantization. drei useGLTF decodes meshopt by default; with a bare GLTFLoader call setMeshoptDecoder(MeshoptDecoder) from three/examples/jsm/libs/meshopt_decoder.module.js.",
+  "UV convention follows v1: UV0 v grows upwards (the exporter's V flip is undone in optimize_glb.mjs, on TEXCOORD_1 too). Load the atlas with TextureLoader (flipY = true); a texture created by GLTFLoader (flipY = false) would read upside down.",
+  "One mesh, one primitive, one material (\"Applicant\", plain glass with KHR_materials_transmission + ior, a placeholder): the web replaces it with the instanced Applicant shader that branches on TEXCOORD_1 (frosted tinted glass shell with a rim glow, black-glass visor sampling the atlas where mask = 1, emissive phone screen where part = 4 and mask = 1).",
+  "Switch LOD0 -> LOD1 by screen height (about 90 px tall on screen) or for mobile; both share pivots, poses, part ids and UV conventions.",
+  "Look-dev reference for the shader: applicants.blend material AP_LookDev (Object.color = tint, alpha = inner-glow multiplier; pass_index = expression)."
+ ]
+}
