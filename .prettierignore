@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+**/node_modules
+**/.next
+**/dist
+docs/
+reference/
+prototypes/
+assets-src/
+**/evidence/
+*.md

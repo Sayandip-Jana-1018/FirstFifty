@@ -1,0 +1,9 @@
+# Git hooks (installed with `pnpm exec lefthook install`). Never skip them.
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: "*.{ts,tsx,js,mjs,cjs,json,css,yml,yaml}"
+      run: pnpm exec prettier --check {staged_files}
+    gitleaks:
+      run: if command -v gitleaks >/dev/null 2>&1; then gitleaks git --staged --redact; else echo "gitleaks not installed locally; CI scans every push"; fi

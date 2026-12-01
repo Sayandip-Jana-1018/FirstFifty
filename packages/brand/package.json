@@ -1,0 +1,16 @@
+{
+  "name": "@firstfifty/brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The public brand in one place (ADR-0012). User-facing name, tagline and domain come only from here.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
