@@ -1,0 +1,219 @@
+{
+  "generatedAt": "2026-11-29T19:13:16.324Z",
+  "blenderAtStart": {
+    "blenderProcesses": 2,
+    "backgroundRenderLikely": true
+  },
+  "chrome": "158.0.8127.38",
+  "fps": [
+    {
+      "name": "desktop-1440x900-unthrottled",
+      "url": "http://localhost:4173/?tier=high",
+      "cpuThrottle": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "gpu": "Intel",
+      "frames": 1959,
+      "durationMs": 15002,
+      "avgFps": 130.5,
+      "onePercentLowFps": 41.3,
+      "framesOver33ms": 8,
+      "maxFrameMs": 133.3,
+      "cls": 0,
+      "layoutShifts": [],
+      "tierAtEnd": "high",
+      "stepAtEnd": 0,
+      "switches": [
+        {
+          "t": 2174,
+          "kind": "tier",
+          "from": "static",
+          "to": "high",
+          "reason": "forced by ?tier"
+        }
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "gpuMemoryEstimateMB": 113.5,
+      "gpuMemoryParts": {
+        "textures": 35186565.120000005,
+        "environment": 6291456,
+        "transmissionTarget": 12582912,
+        "shardTransmission": 13643885.674197597,
+        "drawingBuffer": 51292803.28645713
+      },
+      "drawCalls": 11,
+      "dpr": 1.0000000149011612,
+      "pass": true,
+      "verdict": "130.5 fps average on high step 0"
+    },
+    {
+      "name": "desktop-1440x900-cpu4x",
+      "url": "http://localhost:4173/?tier=high",
+      "cpuThrottle": 4,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "gpu": "Intel",
+      "frames": 1501,
+      "durationMs": 15008,
+      "avgFps": 99.9,
+      "onePercentLowFps": 20.7,
+      "framesOver33ms": 38,
+      "maxFrameMs": 103,
+      "cls": 0,
+      "layoutShifts": [],
+      "tierAtEnd": "high",
+      "stepAtEnd": 0,
+      "switches": [
+        {
+          "t": 679,
+          "kind": "tier",
+          "from": "static",
+          "to": "high",
+          "reason": "forced by ?tier"
+        }
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "gpuMemoryEstimateMB": 113.5,
+      "gpuMemoryParts": {
+        "textures": 35186565.120000005,
+        "environment": 6291456,
+        "transmissionTarget": 12582912,
+        "shardTransmission": 13643885.674197597,
+        "drawingBuffer": 51292803.28645713
+      },
+      "drawCalls": 11,
+      "dpr": 1.0000000149011612,
+      "pass": true,
+      "verdict": "99.9 fps average on high step 0"
+    },
+    {
+      "name": "mobile-390x844-touch-cpu4x",
+      "url": "http://localhost:4173/?tier=high",
+      "cpuThrottle": 4,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "gpu": "Intel",
+      "frames": 1643,
+      "durationMs": 15008,
+      "avgFps": 109.4,
+      "onePercentLowFps": 32.8,
+      "framesOver33ms": 16,
+      "maxFrameMs": 121.3,
+      "cls": 0,
+      "layoutShifts": [],
+      "tierAtEnd": "high",
+      "stepAtEnd": 1,
+      "switches": [
+        {
+          "t": 765,
+          "kind": "tier",
+          "from": "static",
+          "to": "high",
+          "reason": "forced by ?tier"
+        }
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "gpuMemoryEstimateMB": 31.4,
+      "gpuMemoryParts": {
+        "textures": 17092096,
+        "environment": 6291456,
+        "transmissionTarget": 3145728,
+        "shardTransmission": 0,
+        "drawingBuffer": 6431523.832705077
+      },
+      "drawCalls": 11,
+      "dpr": 1.5,
+      "pass": true,
+      "verdict": "109.4 fps average on high step 1"
+    },
+    {
+      "name": "desktop-1440x900-auto-tier",
+      "url": "http://localhost:4173/",
+      "cpuThrottle": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "gpu": "Intel",
+      "frames": 1878,
+      "durationMs": 15014,
+      "avgFps": 125,
+      "onePercentLowFps": 41,
+      "framesOver33ms": 12,
+      "maxFrameMs": 133.4,
+      "cls": 0,
+      "layoutShifts": [],
+      "tierAtEnd": "high",
+      "stepAtEnd": 0,
+      "switches": [
+        {
+          "t": 327,
+          "kind": "tier",
+          "from": "static",
+          "to": "high",
+          "reason": "detect-gpu tier 3"
+        }
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "gpuMemoryEstimateMB": 113.5,
+      "gpuMemoryParts": {
+        "textures": 35186565.120000005,
+        "environment": 6291456,
+        "transmissionTarget": 12582912,
+        "shardTransmission": 13643885.674197597,
+        "drawingBuffer": 51292803.28645713
+      },
+      "drawCalls": 11,
+      "dpr": 1.0000000149011612,
+      "pass": true,
+      "verdict": "125 fps average on high step 0"
+    },
+    {
+      "name": "mobile-390x844-auto-tier-cpu4x",
+      "url": "http://localhost:4173/",
+      "cpuThrottle": 4,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "gpu": "Intel",
+      "frames": 993,
+      "durationMs": 15020,
+      "avgFps": 66,
+      "onePercentLowFps": 18.3,
+      "framesOver33ms": 55,
+      "maxFrameMs": 157.5,
+      "cls": 0,
+      "layoutShifts": [],
+      "tierAtEnd": "mid",
+      "stepAtEnd": 0,
+      "switches": [
+        {
+          "t": 1402,
+          "kind": "tier",
+          "from": "static",
+          "to": "mid",
+          "reason": "detect-gpu tier 1"
+        }
+      ],
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004688) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "gpuMemoryEstimateMB": null,
+      "gpuMemoryParts": {},
+      "drawCalls": 0,
+      "dpr": 1,
+      "pass": true,
+      "verdict": "66 fps average on mid step 0"
+    }
+  ],
+  "maxCls": 0,
+  "blenderAtEnd": {
+    "blenderProcesses": 2,
+    "backgroundRenderLikely": true
+  }
+}

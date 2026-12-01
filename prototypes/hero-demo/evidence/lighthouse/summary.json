@@ -1,0 +1,77 @@
+{
+  "method": "Lighthouse 13.6.0 node API, default (mobile) config: simulated throttling, 4x CPU slowdown, slow 4G; system Chrome --headless=new; 3 runs; median per metric",
+  "url": "http://localhost:4173/",
+  "median": {
+    "performance": 99,
+    "lcpMs": 1086,
+    "cls": 0,
+    "tbtMs": 128,
+    "transferBytes": 214244,
+    "fcpMs": 1086,
+    "accessibility": 100
+  },
+  "lcpElements": [
+    "div.track > div.pin > div.copy > h1#s1-h",
+    "div.track > div.pin > div.copy > h1#s1-h",
+    "div.track > div.pin > div.copy > h1#s1-h"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 1086,
+      "fcpMs": 1086,
+      "cls": 0,
+      "tbtMs": 128,
+      "speedIndexMs": 2251,
+      "transferBytes": 214244,
+      "lcpElement": {
+        "selector": "div.track > div.pin > div.copy > h1#s1-h",
+        "snippet": "<h1 id=\"s1-h\" class=\"display\">",
+        "nodeLabel": "Thousands of job posts. Not all of them are real."
+      },
+      "throttling": "simulate {\"rttMs\":150,\"throughputKbps\":1638.4,\"requestLatencyMs\":562.5,\"downloadThroughputKbps\":1474.5600000000002,\"uploadThroughputKbps\":675,\"cpuSlowdownMultiplier\":4}",
+      "formFactor": "mobile"
+    },
+    {
+      "run": 2,
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 769,
+      "fcpMs": 769,
+      "cls": 0,
+      "tbtMs": 107,
+      "speedIndexMs": 1953,
+      "transferBytes": 214244,
+      "lcpElement": {
+        "selector": "div.track > div.pin > div.copy > h1#s1-h",
+        "snippet": "<h1 id=\"s1-h\" class=\"display\">",
+        "nodeLabel": "Thousands of job posts. Not all of them are real."
+      },
+      "throttling": "simulate {\"rttMs\":150,\"throughputKbps\":1638.4,\"requestLatencyMs\":562.5,\"downloadThroughputKbps\":1474.5600000000002,\"uploadThroughputKbps\":675,\"cpuSlowdownMultiplier\":4}",
+      "formFactor": "mobile"
+    },
+    {
+      "run": 3,
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 1111,
+      "fcpMs": 1111,
+      "cls": 0,
+      "tbtMs": 134,
+      "speedIndexMs": 2115,
+      "transferBytes": 214244,
+      "lcpElement": {
+        "selector": "div.track > div.pin > div.copy > h1#s1-h",
+        "snippet": "<h1 id=\"s1-h\" class=\"display\">",
+        "nodeLabel": "Thousands of job posts. Not all of them are real."
+      },
+      "throttling": "simulate {\"rttMs\":150,\"throughputKbps\":1638.4,\"requestLatencyMs\":562.5,\"downloadThroughputKbps\":1474.5600000000002,\"uploadThroughputKbps\":675,\"cpuSlowdownMultiplier\":4}",
+      "formFactor": "mobile"
+    }
+  ]
+}

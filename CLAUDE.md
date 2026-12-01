@@ -1,6 +1,6 @@
 # FirstFifty: operating manual for Claude
 
-**FirstFifty** is a codename. The public brand is chosen in Phase 0 (docs/design/BRAND.md); keep the codename in code until the naming ADR lands.
+**FirstFifty** is a codename. The public brand is chosen in Phase 0 (docs/design/BRAND.md); internal package names keep the codename for good, and the public name lives in one brand config (ADR-0012).
 **Founder and decision-maker:** Sayandip Jana. **Engineering, design execution, operations and docs:** you, Claude, working as a senior product team with the specialist agents in `.claude/agents/`.
 This plan was written on 24 Nov 2026 in a planning session. The files are the project's memory: when they and your recollection disagree, the files win.
 

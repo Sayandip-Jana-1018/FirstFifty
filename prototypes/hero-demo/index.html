@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FirstFifty · Signal from noise (prototype)</title>
+  <meta name="description" content="Every real tech job in India, read from the company's own hiring system minutes after it is posted. Phase 0 prototype.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060A">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305060A'/%3E%3Crect x='7' y='10' width='18' height='12' rx='3' fill='none' stroke='%233BE8C4' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to content</a>
+
+  <header class="nav">
+    <a class="wordmark" href="#top" aria-label="FirstFifty, back to top"><span class="wm-mark" aria-hidden="true"></span>First<span class="wm-b">Fifty</span></a>
+    <a class="btn btn-primary btn-sm" href="#waitlist">Join the waitlist</a>
+  </header>
+
+  <!-- Decorative layers, back to front: light field, huge display words (2D canvases), the stage (WebGL, frames or posters). -->
+  <div class="backdrop" aria-hidden="true"><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="grain"></div></div>
+  <div id="words" class="words" aria-hidden="true"></div>
+  <div id="stage" class="stage" aria-hidden="true"></div>
+
+  <main id="story" class="story" tabindex="-1">
+    <span id="top" class="anchor-top"></span>
+
+    <section id="s1" class="beat beat-1" aria-labelledby="s1-h">
+      <div class="track">
+      <div class="pin">
+        <div class="copy">
+          <h1 id="s1-h" class="display">Thousands of job posts. Not all of them are <span class="accent">real</span>.</h1>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="s2" class="beat beat-2" aria-labelledby="s2-h">
+      <div class="track">
+      <div class="pin">
+        <div class="copy">
+          <h2 id="s2-h" class="display">We only read companies’ own <span class="accent">hiring systems</span>.</h2>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="s3" class="beat beat-3" aria-labelledby="s3-h">
+      <div class="track">
+      <div class="pin">
+        <div class="copy">
+          <h2 id="s3-h" class="display">Every job verified at the <span class="accent">source</span>.</h2>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="s4" class="beat beat-4" aria-labelledby="s4-h">
+      <div class="track">
+      <div class="pin">
+        <div class="copy">
+          <h2 id="s4-h" class="display">Minutes old. Ranked for <span class="accent">you</span>.</h2>
+          <p class="match-readout"><span class="match-num" aria-hidden="true"><span class="count">96</span>%</span><span class="sr-only">96%</span> <span class="match-label">match <span class="muted">(example)</span></span></p>
+        </div>
+        <div class="visual visual-card">
+          <div class="orb-2d" aria-hidden="true"><span></span></div>
+          <article class="example-card" aria-label="Example job card">
+            <div class="card-inner">
+              <div class="card-face card-front" aria-hidden="true">
+                <span class="sk sk-logo"></span><span class="sk sk-l1"></span><span class="sk sk-l2"></span>
+                <span class="sk-chips"><span></span><span></span><span></span></span>
+                <span class="sk-verified"></span>
+              </div>
+              <div class="card-face card-back">
+                <span class="tag">Example</span>
+                <p class="card-title">Backend Engineer · Java, Spring Boot</p>
+                <p class="card-meta">Bengaluru</p>
+                <p class="card-meta card-fresh"><span class="pulse" aria-hidden="true"></span>posted 4 min ago</p>
+                <p class="card-match">96% match</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="s5" class="beat beat-5" aria-labelledby="s5-h">
+      <div class="track">
+      <div class="pin">
+        <div class="copy">
+          <h2 id="s5-h" class="display">Your facts. Never <span class="accent">invented</span>.</h2>
+        </div>
+        <div class="visual visual-sheet">
+          <div class="sheet">
+            <div class="sheet-head"><span class="tag">Example resume</span><span class="sheet-for">Tailored for: Backend Engineer</span></div>
+            <ol class="rlines">
+              <li class="rline">
+                <span class="r-before" aria-hidden="true">Worked on backend development projects.</span>
+                <span class="r-after">Built a Spring Boot REST API for a campus library app used by 1,200 students.</span>
+                <span class="r-tag">From fact: library app project</span>
+              </li>
+              <li class="rline">
+                <span class="r-before" aria-hidden="true">Familiar with databases and SQL.</span>
+                <span class="r-after">Designed the PostgreSQL schema and cut the slowest query from 2 s to 180 ms.</span>
+                <span class="r-tag">From fact: final-year project</span>
+              </li>
+              <li class="rline">
+                <span class="r-before" aria-hidden="true">Good team player with communication skills.</span>
+                <span class="r-after">Led a team of four through weekly code reviews on GitHub.</span>
+                <span class="r-tag">From fact: hackathon team lead</span>
+              </li>
+            </ol>
+            <figure class="ats">
+              <svg class="ats-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><linearGradient id="atsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE8C4"/><stop offset="1" stop-color="#9AF7E3"/></linearGradient></defs>
+                <circle class="ats-track" cx="60" cy="60" r="50"/>
+                <circle class="ats-fill" cx="60" cy="60" r="50" pathLength="100"/>
+              </svg>
+              <figcaption><span class="ats-value" aria-hidden="true"><span class="ats-num">86</span>%</span><span class="sr-only">86%</span> <span class="ats-label">ATS check (example)</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="s6" class="beat beat-6" aria-labelledby="s6-h">
+      <div class="pin">
+        <div class="copy">
+          <h2 id="s6-h" class="display">Be among the first <span class="accent">fifty</span>.</h2>
+          <form id="waitlist" class="waitlist" method="dialog" aria-describedby="waitlist-note">
+            <label for="email">Email address</label>
+            <div class="field-row">
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+              <button class="btn btn-primary" type="submit">Join the waitlist</button>
+            </div>
+            <p id="waitlist-note" class="form-note" role="status" aria-live="polite"></p>
+            <noscript><p class="form-note">Demo only: this form sends nothing.</p></noscript>
+          </form>
+        </div>
+        <div class="visual visual-envelope" aria-hidden="true">
+          <div class="envelope-2d"><span class="env-letter"></span><span class="env-body"></span><span class="env-flap"></span></div>
+        </div>
+      </div>
+      <footer class="foot"><p>Prototype · Phase 0 demo</p></footer>
+    </section>
+  </main>
+</body>
+</html>

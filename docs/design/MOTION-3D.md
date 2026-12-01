@@ -88,7 +88,9 @@ Fallbacks: high tier gets real-time 3D; mid tier gets frame-sequence versions of
 |---|---|---|
 | LCP element | text or a poster image, never the canvas | same |
 | 3D code (lazy, gzip) | under 350 KB | under 350 KB |
-| Hero assets | under 2.5 MB | under 5 MB |
+| First view (HTML, CSS, fonts, first chapter) | under 400 KB | under 400 KB |
+| Each chapter's code chunk (lazy, gzip) | under 150 KB | under 150 KB |
+| Whole-story assets, streamed chapter by chapter (hero v2, approved 1 Dec 2026) | under 4 MB | under 8 MB |
 | Frames per sequence | at most 60 | at most 120 |
 | Frame rate while scrolling | 50+ fps on the high tier, or fall back | 55+ fps |
 | Device pixel ratio | clamped to 1-1.5 | clamped to 1-2 |

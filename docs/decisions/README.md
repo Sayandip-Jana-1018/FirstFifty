@@ -15,5 +15,6 @@ One file per decision that is expensive to reverse. Create one with `/adr <title
 | [0009](ADR-0009-grounded-ai.md) | Grounded AI only, provider-agnostic | Accepted | 2026-11-24 |
 | [0010](ADR-0010-sql-first.md) | SQL-first persistence with JdbcClient and Flyway | Accepted | 2026-11-24 |
 | [0011](ADR-0011-no-blockchain.md) | No blockchain | Accepted | 2026-11-24 |
+| [0012](ADR-0012-codename-package-scope.md) | The codename for internal package names; the brand name lives in config | Accepted | 2026-12-01 |
 
-Next number: 0012, the brand name (Phase 0).
+Next number: 0013, the brand name (Phase 0).

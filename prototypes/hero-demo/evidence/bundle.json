@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-11-29T19:20:42.193Z",
+  "method": "gzip -9 of each built JS file (dist/), grouped by Vite manifest import closure",
+  "budgets": {
+    "initialJsGzipKB": 250,
+    "threeDChunkGzipKB": 350
+  },
+  "renderPath": {
+    "files": [
+      "assets/index-DBIwkIXn.js"
+    ],
+    "gzipBytes": 1094,
+    "note": "module script in index.html; does nothing until load + idle"
+  },
+  "enhanceAfterLoad": {
+    "files": [
+      "assets/boot-wOYNrw7Y.js"
+    ],
+    "gzipBytes": 70575,
+    "note": "React, tier controller, pause control, debug overlay (dynamic import after load + idle)"
+  },
+  "timeline": {
+    "files": [
+      "assets/timeline-KwsVPZgp.js",
+      "assets/labels-DJoDVTm0.js"
+    ],
+    "gzipBytes": 57677,
+    "note": "GSAP + ScrollTrigger + SplitText + Lenis (high and mid tiers)"
+  },
+  "threeD": {
+    "files": [
+      "assets/HighStage-FmWGszVH.js",
+      "assets/words-8UdgdC42.js",
+      "assets/labels-DJoDVTm0.js",
+      "assets/manifest-DlzE2rWc.js"
+    ],
+    "gzipBytes": 280027,
+    "rawBytes": 1048804,
+    "note": "three + R3F + drei MeshTransmissionMaterial + scene (high tier only)"
+  },
+  "mid": {
+    "files": [
+      "assets/stage2d-BKqfurlE.js",
+      "assets/manifest-DlzE2rWc.js",
+      "assets/words-8UdgdC42.js",
+      "assets/storm2d-Cf9mNYH6.js"
+    ],
+    "gzipBytes": 5250
+  },
+  "low": {
+    "files": [
+      "assets/low-QFx3T0YE.js",
+      "assets/manifest-DlzE2rWc.js",
+      "assets/storm2d-Cf9mNYH6.js"
+    ],
+    "gzipBytes": 3543
+  },
+  "css": [
+    {
+      "file": "assets/index-M7pNl9x6.css",
+      "gzip": 5081
+    }
+  ],
+  "initialJsGzipBytes": 129346,
+  "pass": {
+    "initialJs": true,
+    "threeD": true
+  }
+}
