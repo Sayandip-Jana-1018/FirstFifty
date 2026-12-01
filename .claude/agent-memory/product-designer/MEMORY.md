@@ -1,0 +1,1 @@
+- [Brand logo directions](project_brand-logos.md) — 3 finalists' logos and review page built 1 Dec 2026; name pick pending; contrast note for liquid backgrounds
