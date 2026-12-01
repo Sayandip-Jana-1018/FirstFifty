@@ -27,7 +27,8 @@ VISOR_FACE = 0.955          # display face = outline scaled by this; UV0 0-1 spa
 VISOR_LIFT, VISOR_SINK = 0.016, -0.006
 LEG_X, LEG_TOP, LEG_BOT, LEG_R0, LEG_R1 = 0.108, 0.34, 0.088, 0.074, 0.088
 ARM_R0, ARM_R1 = 0.068, 0.082
-PHONE_W, PHONE_H, PHONE_T, PHONE_CR = 0.105, 0.195, 0.018, 0.024
+PHONE_SCALE = 1.5  # 1.5x life size so it reads in the crowd (orchestrator, 1 Dec 2026)
+PHONE_W, PHONE_H, PHONE_T, PHONE_CR, PHONE_BEZEL = (v * PHONE_SCALE for v in (0.105, 0.195, 0.018, 0.024, 0.008))
 
 PIVOTS = {
     "root": Vector((0.0, 0.0, 0.0)),
@@ -44,7 +45,7 @@ _PH_UP = Vector((0.0, math.sin(math.radians(38)), math.cos(math.radians(38))))
 _PH_N = Vector((0.0, math.cos(math.radians(38)), -math.sin(math.radians(38))))
 _YAW = Matrix.Rotation(math.radians(-16), 3, "Y")                    # turn the screen towards the body
 PHONE_UP, PHONE_N = (_YAW @ _PH_UP).normalized(), (_YAW @ _PH_N).normalized()
-PHONE_C = ARM_R_END + PHONE_N * (ARM_R1 * 0.55 + PHONE_T / 2) + PHONE_UP * 0.035
+PHONE_C = ARM_R_END + PHONE_N * (ARM_R1 * 0.55 + PHONE_T / 2) + PHONE_UP * 0.085  # hand grips the lower half
 
 LOD = {
     0: dict(head=(20, 11), torso=(16, 9), leg=(8, 6), arm=(8, 7), visor=(5, (VISOR_FACE, 0.5)), phone=3),
@@ -186,7 +187,7 @@ def build_phone(B, seg):
     up, nrm = PHONE_UP, PHONE_N
     right = up.cross(nrm).normalized()  # screen-space +u
     outline = rounded_rect(PHONE_W, PHONE_H, PHONE_CR, seg)
-    bez = 0.008
+    bez = PHONE_BEZEL
     inner = rounded_rect(PHONE_W - 2 * bez, PHONE_H - 2 * bez, PHONE_CR - bez * 0.8, seg)
     sw, sh = PHONE_W - 2 * bez, PHONE_H - 2 * bez
 
@@ -262,7 +263,7 @@ def _frame(n, up):
 
 def _cheer_arm_r():
     d0 = (ARM_R_END - PIVOTS["shoulderR"]).normalized()
-    dT = Vector((-0.42, 0.88, 0.2)).normalized()
+    dT = Vector((-0.62, 0.76, 0.18)).normalized()
     q_arm = d0.rotation_difference(dT)
     # wrist: the raised phone shows its screen to the front (+Z), top up
     want = _frame(Vector((0.05, 0.25, 1.0)).normalized(), Vector((0.0, 1.0, -0.25)).normalized())

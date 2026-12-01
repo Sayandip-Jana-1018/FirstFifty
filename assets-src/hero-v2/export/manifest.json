@@ -6,14 +6,14 @@
  "files": {
   "lod0": {
    "file": "applicant.glb",
-   "bytes": 17132,
+   "bytes": 17152,
    "triangles": 1220,
    "vertices": 677,
    "budget": 1500
   },
   "lod1": {
    "file": "applicant-lod1.glb",
-   "bytes": 9000,
+   "bytes": 9004,
    "triangles": 476,
    "vertices": 279,
    "budget": 500
@@ -38,7 +38,7 @@
   "max": [
    0.3871,
    1.7,
-   0.3674
+   0.4466
   ]
  },
  "crowd": {
@@ -133,9 +133,9 @@
  },
  "phoneScreen": {
   "centre": [
-   -0.1589,
-   0.7013,
-   0.2742
+   -0.1682,
+   0.7391,
+   0.3067
   ],
   "normal": [
    0.1697,
@@ -148,8 +148,8 @@
    0.7575
   ],
   "sizeM": [
-   0.089,
-   0.179
+   0.1335,
+   0.2685
   ]
  },
  "triangles": {
@@ -360,16 +360,16 @@
     0.27497
    ],
    "armR": [
-    -0.77095,
-    -0.35084,
-    -0.07531,
-    0.52619
+    -0.65832,
+    -0.48813,
+    -0.20655,
+    0.53449
    ],
    "phone": [
-    0.09055,
-    -0.18578,
-    -0.88981,
-    0.40684
+    0.15175,
+    -0.20497,
+    -0.77189,
+    0.58236
    ],
    "root": [
     0,
@@ -400,10 +400,10 @@
     0.9563
    ],
    "phone": [
-    0.56304,
-    -0.21069,
-    -0.1191,
-    0.7902
+    0.53906,
+    -0.232,
+    -0.15434,
+    0.79484
    ],
    "root": [
     0,
@@ -424,11 +424,23 @@
   "Rotate normals by the same quaternions. Idle sway = small q.root about Z; refresh nod = head about +X (positive = nod down); flinch, slump, cheer and phoneUp are in poses; a jump = lift with squash 0.9 at take-off and 1.05 in the air; the stadium wave = cheer weight driven by sin(phase - x * k).",
   "Suggested per-instance attributes: tint (vec3), expression index (float, can cross-fade two cells), pose weights, phase, lift."
  ],
+ "chapter4Wave": {
+  "approved": "Sayandip, 1 Dec 2026: figures shift to the brand teal as the chapter-4 wave passes them.",
+  "brandHue": "#3BE8C4 (provisional; read it from the design-token CSS variable, never hard-code)",
+  "recipe": [
+   "w = smoothstep(front - 0.6, front + 0.2, instanceX + 0.35 * instanceZ)   // front sweeps across the crowd with scroll; the 0.35 slant matches the look-dev crowd",
+   "tint = mix(instanceTint, brandTeal, w * 0.85)   // in linear colour; keep 15 % of the instance tint so the crowd stays varied",
+   "rimGlow *= 1.0 + 0.4 * w;   expression: cross-fade anxious/refreshing -> wonder (w > 0.3) -> star-eyes / cheering (w > 0.7), per-instance random pick",
+   "pose: cheer weight = w with a per-instance delay (hash(id) * 0.15) so the wave ripples; lift = 0.18 * max(0, sin(phase)) * w for the stadium jump",
+   "phone screen: mix its emissive colour towards brandTeal by w (the verified job arriving)"
+  ]
+ },
  "notes": [
   "Both GLBs require EXT_meshopt_compression and KHR_mesh_quantization. drei useGLTF decodes meshopt by default; with a bare GLTFLoader call setMeshoptDecoder(MeshoptDecoder) from three/examples/jsm/libs/meshopt_decoder.module.js.",
   "UV convention follows v1: UV0 v grows upwards (the exporter's V flip is undone in optimize_glb.mjs, on TEXCOORD_1 too). Load the atlas with TextureLoader (flipY = true); a texture created by GLTFLoader (flipY = false) would read upside down.",
   "One mesh, one primitive, one material (\"Applicant\", plain glass with KHR_materials_transmission + ior, a placeholder): the web replaces it with the instanced Applicant shader that branches on TEXCOORD_1 (frosted tinted glass shell with a rim glow, black-glass visor sampling the atlas where mask = 1, emissive phone screen where part = 4 and mask = 1).",
   "Switch LOD0 -> LOD1 by screen height (about 90 px tall on screen) or for mobile; both share pivots, poses, part ids and UV conventions.",
+  "The phone is 1.5x life size on purpose (0.158 x 0.292 x 0.027 m) so it reads in the crowd; it clears the head and torso in every pose (checked in Blender).",
   "Look-dev reference for the shader: applicants.blend material AP_LookDev (Object.color = tint, alpha = inner-glow multiplier; pass_index = expression)."
  ]
 }

@@ -102,7 +102,7 @@ def export(tris, poses):
                   "faceSizeM": [round(am.VISOR_W * am.VISOR_FACE, 4), round(am.VISOR_H * am.VISOR_FACE, 4)]},
         "phoneScreen": {"centre": v3(am.PHONE_C + am.PHONE_N * (am.PHONE_T / 2)), "normal": v3(am.PHONE_N),
                         "up": v3(am.PHONE_UP),
-                        "sizeM": [round(am.PHONE_W - 0.016, 4), round(am.PHONE_H - 0.016, 4)]},
+                        "sizeM": [round(am.PHONE_W - 2 * am.PHONE_BEZEL, 4), round(am.PHONE_H - 2 * am.PHONE_BEZEL, 4)]},
         "poses": {k: {"head": q4(p["head"]), "armL": q4(p["armL"]), "armR": q4(p["armR"]), "phone": q4(p["phone"]),
                       "root": q4(p["root"]), "lift": p["lift"], "squash": p["squash"]} for k, p in poses.items()},
     }

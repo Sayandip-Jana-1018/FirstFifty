@@ -8,7 +8,7 @@ Resume file for the Blender build of the Applicant (HERO-V2-PLAN.md, "The cast")
 - [x] Geometry (`scripts/applicant_mesh.py`): LOD0 1,220 tris, LOD1 476 tris, plus a Blender-only `hi` variant for close-ups.
   Part ids in UV1.x, display mask in UV1.y, pivots, six poses (rest, refresh, slump, flinch, cheer, phoneUp).
 - [x] Expression atlas (`scripts/expressions.py`) -> `export/expressions.png` (packed in the .blend as `AP_Expressions`).
-- [x] GLBs exported, meshopt-optimised and verified (34 checks): `export/applicant.glb` 17,132 B, `applicant-lod1.glb` 9,000 B.
+- [x] GLBs exported, meshopt-optimised and verified (34 checks): `export/applicant.glb` 17,152 B, `applicant-lod1.glb` 9,004 B.
 - [x] Look-dev drafts reviewed three times; retuned (hi-res close-ups, `phoneUp` pose for the close-up with an aimed
   phone light, jagged bolts with halos, smoother masses). `assets/LICENSES.md` has the v2 section.
 - [x] `scripts/encode.mjs` and `scripts/write_manifest.mjs` written.
@@ -17,6 +17,10 @@ Resume file for the Blender build of the Applicant (HERO-V2-PLAN.md, "The cast")
   crowd 113.7 s (320 spp, 60 linked duplicates); build/lookdev-timing.json. 1600 px WebP previews in docs/design/hero-v2/lookdev/.
 - [x] Atlas encodes: PNG 306,107 B, WebP (lossless) 116,552 B, AVIF 28,931 B. `export/manifest.json` written.
 - [x] applicants.blend reopened in Sayandip's Blender on LD_Crowd (camera view, material preview with scene lights).
+
+- [x] Orchestrator answers (1 Dec 2026): keep toy proportions, white glyph faces, "slumped" as is; teal shift in the
+  chapter-4 wave is web-side (recipe in manifest `chapter4Wave`); phone 1.5x (`PHONE_SCALE`), clearance checked in all
+  six poses, both LODs re-exported and re-verified (34/34). The look-dev renders predate the bigger phone (no re-render asked).
 
 ## Next
 Nothing open for this brief. Waiting on Sayandip's creative answers (proportions, glass tint, phone size, face set) and
