@@ -9,7 +9,7 @@ export const brand = {
   provisional: true,
   tagline: "Every real tech job in India.",
   promise: "Straight from the company, minutes after it's posted.",
-  closingLine: "Be among the first fifty.",
+  closingLine: "Be among the first fifty to apply.",
   /** Set when the domain is bought. */
   domain: null as string | null,
 } as const;

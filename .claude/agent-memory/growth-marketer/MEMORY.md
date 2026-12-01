@@ -1,0 +1,2 @@
+- [Name check tools](reference_name_check_tools.md) — RDAP, store, trademark and handle checks that work; Vercel domain connector returns 403
+- [Naming shortlist](project_naming_shortlist.md) — 1 Dec 2026: FirstFifty (recommended), Tarit, Turant; awaiting Sayandip's pick
